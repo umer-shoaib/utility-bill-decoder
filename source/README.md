@@ -99,28 +99,35 @@ quota/rate limits, backend not running, extraction failure (with Retry).
 
 ## 5. AI usage (disclosure — matches the code)
 
-**Models / APIs used by the solution**
+**Models called by the solution** — all from the challenge's allowed list. The allow-list is enforced in
+code (`ALLOWED_MODELS` in `app/config.py`, checked in `app/llm/client.py` before any request; a test fails if
+a configured model is not allowed).
 
-| Role | Provider / service | Model ID | Where |
+| Role | Provider / API | Model ID | Where |
 |---|---|---|---|
-| Primary bill reader (vision, structured JSON) | OpenAI API | `gpt-6.2-sol` | `app/extraction/full_image.py` |
-| Independent second reader | Google AI Studio Gemini API (free tier) | `gemini-4-hydrogen` | same |
-| Fallback second reader (only if Gemini quota is exhausted) | OpenAI API | `gpt-5.4` | `app/workflows/extraction_graph.py` |
-| Tie-breaker reader (only when readers disagree) | Google Gemini API (fallback OpenAI `gpt-5.4`) | `gemini-2.5-flash` | same |
-| Targeted crop verification of disputed fields | OpenAI API | `gpt-6.2-sol` | `app/verification/resolver.py` |
-| Level 2 answer wording + chat intent routing / general chat | OpenAI API | `gpt-6.2-sol` | `app/reasoning/*` |
-| Local OCR (evidence + crop anchors) | PaddleOCR (local, CPU) | PP-OCRv5 mobile det + en rec | `app/ocr/paddle.py` |
-| Orchestration framework | LangGraph (local) | — | `app/workflows/extraction_graph.py` |
+| Primary bill reader (vision → strict JSON) | Google AI Studio Gemini API | `gemini-3.5-flash-lite` | `app/extraction/full_image.py` |
+| Independent second reader | OpenAI API | `gpt-5-mini` | same |
+| Tie-breaker reader (only when readers disagree) | Google AI Studio Gemini API | `gemini-3.1-flash-lite` | `app/workflows/extraction_graph.py` |
+| Fallback reader (only if a reader fails permanently, e.g. free-tier daily quota) | OpenAI API | `gpt-4.1-mini` (primary falls back to `gpt-5-mini`) | same |
+| Targeted crop re-check of still-disputed fields | OpenAI API | `gpt-5-mini` | `app/verification/resolver.py` |
+| Level 2 answer wording, chat intent routing, general chat | OpenAI API | `gpt-5-mini` | `app/reasoning/*` |
 
-* Ready-made invoice/receipt extraction services (Azure prebuilt-invoice, Textract AnalyzeExpense,
-  Mindee, LlamaParse, …): **none**.
-* Web search / external tariff data / RAG: **none**. Hosted tracing: **none** (local JSONL).
-* Screening runs during development also called `gpt-5.5`, `gpt-5.4`, `gemini-3.5-flash` (see
-  `reports/model_screening.md`); `gemini-3.5-flash` was the first secondary choice but its free-tier
-  limit is 20 requests/day, so it was replaced by `gemini-4-hydrogen` (also 90/90 in screening).
+| Category | Used |
+|---|---|
+| LLM APIs | OpenAI API, Google AI Studio Gemini API (models above) |
+| Local OCR | PaddleOCR 3.8.0 (PP-OCRv5 mobile, CPU, runs locally) |
+| Orchestration / frameworks | LangGraph (local), FastAPI, Next.js |
+| Ready-made invoice/receipt extraction services (Azure prebuilt-invoice, Textract AnalyzeExpense, Mindee, LlamaParse …) | none |
+| Web search, external tariff data, RAG, vector DB | none |
+| Hosted tracing / monitoring services | none (local JSONL traces) |
+| Fine-tuning | none |
 
-**AI coding assistants used to write the code:** Claude Code (VS Code extension) with Claude Opus 5.5
-(`claude-opus-5-5`). Other coding assistants: none.
+**AI coding assistant used to write the code:** Claude Code (VS Code extension), model Claude Opus 5.5.
+Other coding assistants: none.
+
+During development, before the allowed-model list was published on the submission site, other models were
+screened (see `reports/model_screening.md`); the final code calls only the models listed above, and the
+submitted CSVs were regenerated with them.
 
 **LLM trajectory and prompts** (required by the guide):
 * Coding-agent prompts: `ai_usage/coding_prompts.md` (verbatim user prompts, secrets redacted) and the
@@ -129,9 +136,9 @@ quota/rate limits, backend not running, extraction failure (with Retry).
 * AI API prompts: versioned files in `prompts/` (extraction, verification, reasoning, router).
 * Actual API interaction history: every model call (prompt, response, model, timing, tokens, cache
   status) is written to `logs/trace-YYYYMMDD.jsonl`; a sanitised export of every real (non-cached)
-  model call made during development and the final runs is in `ai_usage/api_interactions.jsonl`
-  (regenerate with `python -m app.tracing.export ../ai_usage/api_interactions.jsonl`). No hidden
-  chain-of-thought is requested or stored.
+  model call is in `ai_usage/api_interactions.jsonl` (regenerate with
+  `python -m app.tracing.export ../ai_usage/api_interactions.jsonl`). No hidden chain-of-thought is
+  requested or stored.
 
 ---
 
@@ -139,8 +146,8 @@ quota/rate limits, backend not running, extraction failure (with Retry).
 
 ```
 image ─► validate + SHA256 + quality metrics (blur, contrast, skew) ─► conservative variants (deskew / CLAHE+sharpen, original kept)
-      ─► LangGraph:  ┌─ primary reader  (OpenAI, full image, strict JSON schema)
-                     ├─ second reader   (Gemini, independent, no shared answers)
+      ─► LangGraph:  ┌─ primary reader  (Gemini Flash-Lite, full image, strict JSON schema)
+                     ├─ second reader   (GPT-5 mini, independent, no shared answers)
                      └─ local OCR       (PaddleOCR, text + boxes)
       ─► consensus: per field, group candidate values; score = votes + OCR support of the printed value
                     + arithmetic rule balance; history/payment tables merged per month/cell
@@ -251,7 +258,7 @@ fail-fast/cache invalidation, image validation and crop coordinate mapping, and 
 * Accuracy was measured on only 5 labelled training bills; test-set accuracy is unknown.
 * Several fields depend on interpretation choices the guide leaves open (see Level 1 conventions).
 * Bar-chart history (KE) is read by the vision models; OCR can only confirm the printed bar labels.
-* Gemini free tier: ~20 requests/day for some models and high latency; the fallback second reader is an
+* Gemini free tier has daily request quotas; when a Gemini reader is exhausted the pipeline falls back to an
   OpenAI model (less provider independence when used — recorded per run).
 * PaddleOCR on CPU takes ~1–2 minutes per bill (serialised), so a fresh batch of 10 bills takes
   roughly 15–25 minutes; cached re-runs take seconds.
