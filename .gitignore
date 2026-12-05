@@ -1,0 +1,38 @@
+# Secrets
+.env
+.env.*
+!.env.example
+*.key
+credentials*.json
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+
+# Node / frontend
+node_modules/
+.next/
+out/
+build/
+dist/
+
+# Runtime artifacts (reproducible)
+source/cache/
+source/logs/*.jsonl
+source/*.db
+source/*.sqlite
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# local server logs (keep batch logs as run evidence)
+source/logs/uvicorn.log
+source/logs/next.log
+source/logs/batch_run1.log

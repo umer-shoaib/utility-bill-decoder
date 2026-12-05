@@ -1,0 +1,33 @@
+# Provider/layout profiles. They define detection anchors and semantics only — never bill-specific values.
+profiles:
+  ke_standard:
+    provider: KE
+    detect_any: ["bill calculation", "ke ntn", "k-electric", "13 month usage history"]
+    semantics:
+      current_bill_label: "Electricity Charges for current month"
+      arrears_label: "Previous Dues"
+      history: "13-month bar chart + 3-row billing & payment table"
+  ke_time_of_use:
+    provider: KE
+    requires_any: ["off peak", "peak"]
+    semantics: {registers: "Off Peak / Peak registers; readings null in Level 1"}
+  ke_net_metering:
+    provider: KE
+    requires_any: ["net metering benefit", "import energy", "export"]
+    semantics: {registers: "import/export registers; net-metering benefit is a dues-section credit"}
+  lesco_modern:
+    provider: LESCO
+    detect_any: ["lahore electric supply", "lesco"]
+    semantics: {breakdown: "summary BILL CHARGES BREAKDOWN; taxes combined", history: "12-month table"}
+  lesco_legacy:
+    provider: LESCO
+    requires_any: ["government charges", "cost of electricity", "meter rent"]
+    semantics: {breakdown: "detailed charges + government charges sections"}
+  ke_like_generic: {provider: null}
+  iesco_modern:
+    provider: IESCO
+    detect_any: ["islamabad electric supply", "iesco"]
+    semantics: {breakdown: "summary breakdown; Total FPA billed separately", history: "12-month table"}
+  generic:
+    provider: null
+    semantics: {note: "unknown layout: full-image extraction only, no layout assumptions"}

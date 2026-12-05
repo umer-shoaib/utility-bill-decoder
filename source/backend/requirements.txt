@@ -1,0 +1,22 @@
+# Tested on Windows 11 with Python 3.12.8. Full transitive lock: requirements.lock.txt
+openai==3.65.0
+google-genai==3.7.0
+python-dotenv==1.2.4
+pillow==13.0.0
+opencv-python-headless==5.1.0.95
+numpy==2.3.5
+pydantic==2.14.4
+pydantic-settings==2.16.4
+fastapi==0.165.2
+uvicorn==0.55.0
+python-multipart==0.0.34
+SQLAlchemy==2.1.10
+langgraph==1.2.25
+typer==0.29.3
+PyYAML==6.0.2
+httpx==0.29.0
+pytest==9.2.0
+# local OCR (CPU)
+paddlepaddle==3.3.1
+paddleocr==3.8.0
+paddlex==3.8.0

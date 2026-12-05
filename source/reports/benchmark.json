@@ -1,0 +1,156 @@
+{
+ "E02": {
+  "config": {
+   "label": "primary only",
+   "single": "primary"
+  },
+  "aggregate": {
+   "bills": 5,
+   "field_accuracy": 1.0,
+   "fields_correct": 90,
+   "fields_total": 90,
+   "line_item_precision": 1.0,
+   "line_item_recall": 1.0,
+   "missing": 0,
+   "hallucinated": 0,
+   "history_correct": "61/62",
+   "wall_seconds": 2.7
+  },
+  "errors": {},
+  "notes": {}
+ },
+ "E04": {
+  "config": {
+   "label": "primary+secondary",
+   "enable_ocr": false,
+   "max_verification_rounds": 0
+  },
+  "aggregate": {
+   "bills": 5,
+   "field_accuracy": 1.0,
+   "fields_correct": 90,
+   "fields_total": 90,
+   "line_item_precision": 1.0,
+   "line_item_recall": 1.0,
+   "missing": 0,
+   "hallucinated": 0,
+   "history_correct": "61/62",
+   "wall_seconds": 374.3
+  },
+  "errors": {},
+  "notes": {
+   "IESCO_0004": {
+    "unresolved": [
+     "tariff",
+     "usage_history"
+    ],
+    "failed_rules": []
+   },
+   "KESC_0004": {
+    "unresolved": [
+     "usage_history"
+    ],
+    "failed_rules": []
+   },
+   "KESC_0008": {
+    "unresolved": [],
+    "failed_rules": []
+   },
+   "LESCO_0005": {
+    "unresolved": [],
+    "failed_rules": []
+   },
+   "LESCO_0006": {
+    "unresolved": [],
+    "failed_rules": []
+   }
+  }
+ },
+ "E05": {
+  "config": {
+   "label": "primary+secondary+OCR",
+   "enable_ocr": true,
+   "max_verification_rounds": 0
+  },
+  "aggregate": {
+   "bills": 5,
+   "field_accuracy": 1.0,
+   "fields_correct": 90,
+   "fields_total": 90,
+   "line_item_precision": 1.0,
+   "line_item_recall": 1.0,
+   "missing": 0,
+   "hallucinated": 0,
+   "history_correct": "61/62",
+   "wall_seconds": 39.9
+  },
+  "errors": {},
+  "notes": {
+   "IESCO_0004": {
+    "unresolved": [
+     "tariff"
+    ],
+    "failed_rules": []
+   },
+   "KESC_0004": {
+    "unresolved": [
+     "usage_history"
+    ],
+    "failed_rules": []
+   },
+   "KESC_0008": {
+    "unresolved": [],
+    "failed_rules": []
+   },
+   "LESCO_0005": {
+    "unresolved": [],
+    "failed_rules": []
+   },
+   "LESCO_0006": {
+    "unresolved": [],
+    "failed_rules": []
+   }
+  }
+ },
+ "E09": {
+  "config": {
+   "label": "complete pipeline",
+   "enable_ocr": true
+  },
+  "aggregate": {
+   "bills": 5,
+   "field_accuracy": 1.0,
+   "fields_correct": 90,
+   "fields_total": 90,
+   "line_item_precision": 1.0,
+   "line_item_recall": 1.0,
+   "missing": 0,
+   "hallucinated": 0,
+   "history_correct": "62/62",
+   "wall_seconds": 80.2
+  },
+  "errors": {},
+  "notes": {
+   "IESCO_0004": {
+    "unresolved": [],
+    "failed_rules": []
+   },
+   "KESC_0004": {
+    "unresolved": [],
+    "failed_rules": []
+   },
+   "KESC_0008": {
+    "unresolved": [],
+    "failed_rules": []
+   },
+   "LESCO_0005": {
+    "unresolved": [],
+    "failed_rules": []
+   },
+   "LESCO_0006": {
+    "unresolved": [],
+    "failed_rules": []
+   }
+  }
+ }
+}

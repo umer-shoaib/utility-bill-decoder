@@ -1,0 +1,372 @@
+{
+ "KESC_0008": {
+  "Q1": {
+   "answer": "This appears to be a standard connection, not a net-metered connection. The bill shows only an Energy register and has no net-metering label, export register, or net-metering credit or benefit line. All past usage figures shown are positive, and no month shows exported energy.",
+   "method": "tool+gpt-6.2-sol",
+   "problems": [],
+   "draft": "This appears to be a standard (non-net-metered) connection. How I can tell: no net-metering label, export register or net-metering benefit/credit line is printed; there is a single meter register (Energy); all historical units are positive (no exported-energy months)."
+  },
+  "Q2": {
+   "answer": "July 2025 had the highest consumption, at 239 units, in the 12 months from April 2025 to March 2026. The current bill month, April 2026, shows 151 units, so including it does not change the answer.",
+   "method": "tool+gpt-6.2-sol",
+   "problems": [],
+   "draft": "In the 12 months before this bill (April 2025 to March 2026), the highest consumption was 239 units in July 2025. The current month (April 2026) used 151 units, so including it does not change the answer."
+  },
+  "Q3": {
+   "answer": "You’re being charged PKR 125.27 in fuel adjustment for February 2026. The bill lists it as “FCA :Feb-26” and shows 88 units at PKR 1.4235 per unit. The adjustment is for February, even though the bill is for April 2026.",
+   "method": "tool+gpt-6.2-sol",
+   "problems": [],
+   "draft": "Fuel adjustment on this bill: PKR 125.27 labelled \"FCA :Feb-26\" (88 units x 1.4235 per unit, as printed), which relates to February 2026 consumption. Note the adjustment month can differ from the billing month (April 2026)."
+  },
+  "Q4": {
+   "answer": "If you pay from 22 to 24 April 2026, the bill lists a 5% late surcharge of PKR 143.03, with PKR 3,574 payable. If you pay after 24 April 2026, it lists a 10% surcharge of PKR 286.06, with PKR 3,716 payable. If you pay by the due date, 21 April 2026, you owe PKR 3,430.",
+   "method": "tool+gpt-6.2-sol",
+   "problems": [],
+   "draft": "If you pay on time by the due date (2026-04-21) you pay PKR 3,430. Late payment adds a surcharge: if paid 22-Apr - 24-Apr: surcharge PKR 143.03, making the total payable PKR 3,574; if paid after 24-Apr-26: surcharge PKR 286.06, making the total payable PKR 3,716. The bill labels these tiers as: Amount Payable from 22-Apr - 24-Apr with 5% LPS; Amount Payable after 24-Apr-26 with 10% LPS."
+  },
+  "Q5": {
+   "answer": "Yes, you used 10 units more than in the same month last year, an increase of 7.1%. You used 151 units in April 2026, compared with 141 units in April 2025.",
+   "method": "tool+gpt-6.2-sol",
+   "problems": [],
+   "draft": "Yes. You used 151 units in April 2026 versus 141 units in April 2025, 10 units more (+7.1%)."
+  },
+  "Q6": {
+   "answer": "Your monthly average was 156.42 units, and this month’s usage of 151 units was 5.42 units below that average, or 3.5% lower. The average is based on 1,877 units over the 12 months from April 2025 to March 2026 and excludes the current month.",
+   "method": "tool+gpt-6.2-sol",
+   "problems": [],
+   "draft": "Your average monthly consumption over the 12 months before this bill (April 2025 to March 2026) is 156.42 units (total 1,877 units / 12). The current month is excluded from this average. This month you used 151 units, which is 5.42 units below the average (-3.5%)."
+  },
+  "Q7": {
+   "answer": "You used 331 units more in summer than in winter, or about 110.33 units more per month. Summer usage was 639 units from June through August 2025, averaging 213.00 units per month. Winter usage was 308 units from December 2025 through February 2026, averaging 102.67 units per month. This comparison uses the months printed on the bill and includes the current month only if it falls in one of those seasons.",
+   "method": "tool+gpt-6.2-sol",
+   "problems": [],
+   "draft": "Summer (June-August): 639 units (June 2025 197, July 2025 239, August 2025 203). Winter (December-February): 308 units (December 2025 124, January 2026 96, February 2026 88). You use 331 units more in summer than in winter, i.e. about 110.33 units per month (213.00 vs 102.67 average per month). The months used are those printed on the bill, including the current month where it falls in a season."
+  },
+  "Q8": {
+   "answer": "Yes, every bill with a payment record shown was paid in full to within PKR 1. The bill shows only 3 payment records, from January to March 2026, not 12, so I can’t confirm payments for the other months. Your current bill lists previous dues of PKR -0.53, which is a credit in your favour.",
+   "method": "tool+gpt-6.2-sol",
+   "problems": [],
+   "draft": "Yes, based on the payment records printed on the bill, every bill shown was paid. The bill shows 3 billing month(s) (January 2026 to March 2026): paid in full (to within PKR 1): January 2026, February 2026, March 2026. Note: this bill prints only 3 payment record(s), not 12 months, so I cannot confirm payments for the other months. The current bill carries previous dues of PKR -0.53 (a credit in your favour)."
+  },
+  "Q9": {
+   "answer": "Your usage went up each month, from 88 units in February 2026 to 115 units in March and 151 units in April, the current bill month. That’s an increase of 27 units in March and 36 units in April, for a total rise of 63 units, or 71.6%.",
+   "method": "tool+gpt-6.2-sol",
+   "problems": [],
+   "draft": "Your consumption has gone UP steadily over the last 3 months: February 2026: 88, March 2026: 115, April 2026: 151 units (month-to-month changes: March 2026 +27; April 2026 +36). From February 2026 to April 2026 the change is +63 units (+71.6%). The latest of these is the current bill month."
+  },
+  "Q10": {
+   "answer": "The estimate for May 2026 is about 128 units. Using the 13 months printed on the bill, I gave equal weight to 3 predictions: a 3-month moving average of 118 units, a weighted average of 128 units using weights of 0.2, 0.3 and 0.5, and 138 units from the same month last year to account for seasonal patterns. The same-month method was off by about 10 units in the only month it could be tested on this bill’s history. Treat the estimate as a rough guide, since actual use depends on the weather and how you use your appliances.",
+   "method": "tool+gpt-6.2-sol",
+   "problems": [],
+   "draft": "Estimate: about 128 units for May 2026. This is an estimate, calculated as the equal-weight average of 3 simple methods using the 13 months printed on the bill (3-month moving average: 118; weighted average (0.2/0.3/0.5): 128; seasonal naive (same month last year): 138). The seasonal method uses the same month last year to account for summer/winter patterns. In a back-test on this bill's own history the seasonal naive (same month last year) was off by about 10 units on average (1 test months), so treat the figure as a rough guide; actual use depends on weather and appliance use."
+  },
+  "Q11": {
+   "answer": "A monthly budget estimate is PKR 3,553.29. The bill shows only 3 past bill amounts, not 12, so I multiplied your 12-month average of 156.42 units by this bill’s effective rate of PKR 22.72 per unit, based on PKR 3,430.24 for 151 units. For comparison, the 3 past bills shown averaged PKR 2,713.46. This estimate assumes the same cost per unit all year, so leave some room in your budget: higher usage can move you into a higher price bracket.",
+   "method": "tool+gpt-6.2-sol",
+   "problems": [],
+   "draft": "Estimate: about PKR 3,553.29 per month. The bill prints only 3 past bill amount(s), not 12, so I estimated the yearly cost from usage instead: your average use over the 12 months shown is 156.42 units, multiplied by this bill's effective cost of PKR 22.72 per unit (current bill PKR 3,430.24 / 151 units). For comparison, the 3 printed past bill(s) average PKR 2,713.46. This assumes the same per-unit cost all year; in reality higher-usage months can cost more per unit (slab rates), so keep a margin."
+  },
+  "Q12": {
+   "answer": "The estimate is PKR 2,827.00 if you use 115 units again, as you did in March 2026. Starting with this month’s bill of PKR 3,430.24 for 151 units, I kept the fixed charges of PKR 900.00 unchanged and scaled the remaining PKR 2,530.24 by the ratio of 115 to 151, assuming taxes and adjustments change in proportion to usage. For comparison, your actual March bill was PKR 2,577.31. The estimate excludes previous dues and uses this month’s rates, so the actual bill could differ because of usage price brackets or changes in fuel and quarterly adjustments.",
+   "method": "tool+gpt-6.2-sol",
+   "problems": [],
+   "draft": "Estimate: roughly PKR 2,827.00. Last month (March 2026) you used 115 units versus 151 units this month. I took this month's bill of PKR 3,430.24, kept the fixed charges (PKR 900.00) unchanged and scaled the remaining PKR 2,530.24 by 115/151 units, so taxes and adjustments are assumed proportional to units. For comparison, the bill history shows March 2026's actual bill was PKR 2,577.31. This excludes arrears/previous dues and assumes this month's rates; slab boundaries, FPA and quarterly adjustments change month to month, so the real bill may differ."
+  }
+ },
+ "KESC_0004": {
+  "Q1": {
+   "answer": "This is a net-metered (solar) connection. The bill lists your customer type as NM and shows a Net Metering Benefit. It also lists 4 separate meter registers: Energy - Off Peak, Energy - Peak, Import Energy Off Peak, and Import Energy Peak, which is typical of meters that track electricity imports and exports.",
+   "method": "tool+gpt-6.2-sol",
+   "problems": [],
+   "draft": "This is a net-metered (solar) connection. The bill shows explicit net-metering evidence: \"Customer Type NM\"; \"Customer Type: NM\"; \"Import Energy Off Peak\"; \"Import Energy Peak\". It also prints 4 separate meter registers (Energy - Off Peak, Energy - Peak, Import Energy Off Peak, Import Energy Peak), which is typical of import/export metering."
+  },
+  "Q2": {
+   "answer": "June 2025 had the highest usage shown for the 12 months before this bill, at 943 units. The current bill shows 901 units for June 2026, so including it does not change the answer. Because this is a net-metered connection, the units shown may already account for solar exports.",
+   "method": "tool+gpt-6.2-sol",
+   "problems": [],
+   "draft": "In the 12 months before this bill (June 2025 to May 2026), the highest consumption was 943 units in June 2025. The current month (June 2026) used 901 units, so including it does not change the answer. Note: this is a net-metered connection, so the printed units may be net of solar export."
+  },
+  "Q3": {
+   "answer": "You’re being charged PKR 354.19 in fuel adjustment for April 2026. The bill labels it \"FCA :Apr-26\" and shows 297.46 units at PKR 1.1907 per unit. The adjustment is for April 2026 even though this is your June 2026 bill.",
+   "method": "tool+gpt-6.2-sol",
+   "problems": [],
+   "draft": "Fuel adjustment on this bill: PKR 354.19 labelled \"FCA :Apr-26\" (297.46 units x 1.1907 per unit, as printed), which relates to April 2026 consumption. Note the adjustment month can differ from the billing month (June 2026)."
+  },
+  "Q4": {
+   "answer": "No late payment surcharge applies to this bill because PKR 0 is due on 13 July 2026. The bill shows PKR 0 payable both from 14 to 16 July 2026 and after 16 July 2026, with no surcharge amount printed for either period.",
+   "method": "tool+gpt-6.2-sol",
+   "problems": [],
+   "draft": "No late payment surcharge applies to this bill: the amount payable by the due date (2026-07-13) is PKR 0, so there is nothing to pay. The late-payment section prints: Till 14-Jul-26-16-Jul-26: surcharge not printed, payable 0; After 16-Jul-26: surcharge not printed, payable 0."
+  },
+  "Q5": {
+   "answer": "No, the bill shows 901 units in June 2026 compared with 943 units in June 2025. That’s 42 units less, a decrease of 4.5%. Because this is a net-metered connection, the units shown may already account for solar exports.",
+   "method": "tool+gpt-6.2-sol",
+   "problems": [],
+   "draft": "No. You used 901 units in June 2026 versus 943 units in June 2025, 42 units less (-4.5%). Note: this is a net-metered connection, so the printed units may be net of solar export."
+  },
+  "Q6": {
+   "answer": "Your monthly average was 409.58 units, and this month’s 901 units were 491.42 units above that average, an increase of 120.0%. The average comes from dividing 4,915 units by the 12 months from June 2025 to May 2026, excluding the current bill month. Because this is a net-metered connection, the units shown may already account for solar exports.",
+   "method": "tool+gpt-6.2-sol",
+   "problems": [],
+   "draft": "Your average monthly consumption over the 12 months before this bill (June 2025 to May 2026) is 409.58 units (total 4,915 units / 12). The current month is excluded from this average. This month you used 901 units, which is 491.42 units above the average (+120.0%). Note: this is a net-metered connection, so the printed units may be net of solar export."
+  },
+  "Q7": {
+   "answer": "The bill shows 1,837 more units in summer than in winter, or about 612.33 more units per month. Summer totaled 2,203 units and averaged 734.33 units per month, using July and August 2025 and the current bill month, June 2026. Winter totaled 366 units and averaged 122.00 units per month, using December 2025 through February 2026. Because this is a net-metered connection, the units shown may already account for solar exports.",
+   "method": "tool+gpt-6.2-sol",
+   "problems": [],
+   "draft": "Summer (June-August): 2,203 units (June 2026 901, July 2025 637, August 2025 665). Winter (December-February): 366 units (December 2025 121, January 2026 114, February 2026 131). You use 1,837 units more in summer than in winter, i.e. about 612.33 units per month (734.33 vs 122.00 average per month). The months used are those printed on the bill, including the current month where it falls in a season. Note: this is a net-metered connection, so the printed units may be net of solar export."
+  },
+  "Q8": {
+   "answer": "Not every bill was paid in full in the history shown: in May 2026, you paid PKR 3,531.00 against a bill of PKR 32,842.35. In March 2026, you paid PKR 29,351.00 against PKR 13,564.05, and in April 2026, you paid PKR 27,914.00 against PKR 18,957.94, likely to clear earlier dues. The bill shows only 3 payment records, not 12 months, so it doesn’t confirm what you paid in the other months. The current bill lists previous dues of PKR -91,877.02, which is a credit in your favour.",
+   "method": "tool+gpt-6.2-sol",
+   "problems": [],
+   "draft": "Not every bill: 1 of the 3 months shown have no payment or a partial payment. The bill shows 3 billing month(s) (March 2026 to May 2026): paid more than the billed amount (likely clearing earlier dues): March 2026 (billed PKR 13,564.05, paid PKR 29,351.00), April 2026 (billed PKR 18,957.94, paid PKR 27,914.00); paid less than billed: May 2026 (billed PKR 32,842.35, paid PKR 3,531.00). Note: this bill prints only 3 payment record(s), not 12 months, so I cannot confirm payments for the other months. The current bill carries previous dues of PKR -91,877.02 (a credit in your favour)."
+  },
+  "Q9": {
+   "answer": "Your usage went up steadily over the last 3 months: from 298 units in April 2026 to 599 units in May 2026 and 901 units in June 2026, the current bill month. That’s an overall increase of 603 units, or 202.3%. Because this is a net-metered connection, the units shown may already account for solar exports.",
+   "method": "tool+gpt-6.2-sol",
+   "problems": [],
+   "draft": "Your consumption has gone UP steadily over the last 3 months: April 2026: 298, May 2026: 599, June 2026: 901 units (month-to-month changes: May 2026 +301; June 2026 +302). From April 2026 to June 2026 the change is +603 units (+202.3%). The latest of these is the current bill month. Note: this is a net-metered connection, so the printed units may be net of solar export."
+  },
+  "Q10": {
+   "answer": "The estimate for July 2026 is about 642 units. Using the 13 months printed on the bill, the estimate gives equal weight to 3 methods: a 3-month average of 599 units, an average weighted at 0.2/0.3/0.5 that gives 690 units, and the same month last year at 637 units to reflect seasonal patterns. The same-month method was off by about 42 units in the only month it was tested on, so treat the estimate as a rough guide: weather and appliance use can change the result. Because this is a net-metered connection, the estimate is for net units (imports minus solar exports), which can be negative.",
+   "method": "tool+gpt-6.2-sol",
+   "problems": [],
+   "draft": "Estimate: about 642 units for July 2026. This is an estimate, calculated as the equal-weight average of 3 simple methods using the 13 months printed on the bill (3-month moving average: 599; weighted average (0.2/0.3/0.5): 690; seasonal naive (same month last year): 637). The seasonal method uses the same month last year to account for summer/winter patterns. In a back-test on this bill's own history the seasonal naive (same month last year) was off by about 42 units on average (1 test months), so treat the figure as a rough guide; actual use depends on weather and appliance use. Because this is a net-metered connection, the forecast is for NET units (imports minus solar exports) and may be negative."
+  },
+  "Q11": {
+   "answer": "A monthly budgeting estimate is about PKR 20,715.67. Since the bill shows only 3 past bill amounts, not 12, the estimate uses your 12-month average of 409.58 units and this bill’s effective cost of PKR 50.58 per unit, based on PKR 45,570.25 for 901 units. For comparison, the 3 past bills shown averaged PKR 21,788.11. The estimate assumes the same cost per unit all year, so leave some room in your budget because higher-usage months can be more expensive per unit under slab rates. Net-metering credits make what you actually pay lower than this cost estimate.",
+   "method": "tool+gpt-6.2-sol",
+   "problems": [],
+   "draft": "Estimate: about PKR 20,715.67 per month. The bill prints only 3 past bill amount(s), not 12, so I estimated the yearly cost from usage instead: your average use over the 12 months shown is 409.58 units, multiplied by this bill's effective cost of PKR 50.58 per unit (current bill PKR 45,570.25 / 901 units). For comparison, the 3 printed past bill(s) average PKR 21,788.11. This assumes the same per-unit cost all year; in reality higher-usage months can cost more per unit (slab rates), so keep a margin. Net metering credits make the actual payable amounts lower than this cost estimate."
+  },
+  "Q12": {
+   "answer": "The estimate is PKR 31,427.11 if you use 599 units, as you did in May 2026. It starts with this month’s bill of PKR 45,570.25 for 901 units, keeps fixed charges at PKR 3,375.00, and scales the remaining PKR 42,195.25 by 599/901, assuming taxes and adjustments change in proportion to usage. For comparison, your actual May 2026 bill was PKR 32,842.35. The estimate excludes previous dues and assumes this month’s rates, so different slab boundaries, fuel adjustments, or quarterly adjustments could change the result. What you actually pay also depends on solar export credits, which this net-metered bill estimate does not include.",
+   "method": "tool+gpt-6.2-sol",
+   "problems": [],
+   "draft": "Estimate: roughly PKR 31,427.11. Last month (May 2026) you used 599 units versus 901 units this month. I took this month's bill of PKR 45,570.25, kept the fixed charges (PKR 3,375.00) unchanged and scaled the remaining PKR 42,195.25 by 599/901 units, so taxes and adjustments are assumed proportional to units. For comparison, the bill history shows May 2026's actual bill was PKR 32,842.35. This excludes arrears/previous dues and assumes this month's rates; slab boundaries, FPA and quarterly adjustments change month to month, so the real bill may differ. Because this is a net-metered connection, the actual payable also depends on solar export credits, which this simple estimate does not model."
+  }
+ },
+ "IESCO_0004": {
+  "Q1": {
+   "answer": "This appears to be a standard connection without net metering. The bill shows a single meter register, with no net-metering label, export register, or net-metering credit. All past usage figures are positive, so the history does not show any months with exported energy.",
+   "method": "tool+gpt-6.2-sol",
+   "problems": [],
+   "draft": "This appears to be a standard (non-net-metered) connection. How I can tell: no net-metering label, export register or net-metering benefit/credit line is printed; there is a single meter register; all historical units are positive (no exported-energy months)."
+  },
+  "Q2": {
+   "answer": "June 2026 had the highest usage, at 197 units, in the 12 months from September 2025 to August 2026. The current bill for September 2026 shows 158 units, so including it does not change the answer.",
+   "method": "tool+gpt-6.2-sol",
+   "problems": [],
+   "draft": "In the 12 months before this bill (September 2025 to August 2026), the highest consumption was 197 units in June 2026. The current month (September 2026) used 158 units, so including it does not change the answer."
+  },
+  "Q3": {
+   "answer": "You’re being charged PKR 267 in fuel adjustment for electricity used in July 2026. It appears as “Total FPA” on your September 2026 bill, so the adjustment month is different from the billing month.",
+   "method": "tool+gpt-6.2-sol",
+   "problems": [],
+   "draft": "Fuel adjustment on this bill: PKR 267 labelled \"Total FPA\", which relates to July 2026 consumption. Note the adjustment month can differ from the billing month (September 2026)."
+  },
+  "Q4": {
+   "answer": "If you pay after the due date but by 12 October 2026, the surcharge is PKR 139 and the total is PKR 3,674. If you pay after 12 October 2026, the surcharge is PKR 277 and the total is PKR 3,812. If you pay by the due date of 8 October 2026, you owe PKR 3,535.",
+   "method": "tool+gpt-6.2-sol",
+   "problems": [],
+   "draft": "If you pay on time by the due date (2026-10-08) you pay PKR 3,535. Late payment adds a surcharge: if paid Till 12-OCT-26: surcharge PKR 139, making the total payable PKR 3,674; if paid After 12-OCT-26: surcharge PKR 277, making the total payable PKR 3,812."
+  },
+  "Q5": {
+   "answer": "Yes, you used 138 units more than in the same month last year, an increase of 690.0%. You used 158 units in September 2026 compared with 20 units in September 2025.",
+   "method": "tool+gpt-6.2-sol",
+   "problems": [],
+   "draft": "Yes. You used 158 units in September 2026 versus 20 units in September 2025, 138 units more (+690.0%)."
+  },
+  "Q6": {
+   "answer": "Your average monthly usage was 118.42 units, and this month’s usage of 158 units was 39.58 units above that average, or 33.4% higher. The average is based on 1,421 units used over the 12 months from September 2025 to August 2026 and excludes the current month.",
+   "method": "tool+gpt-6.2-sol",
+   "problems": [],
+   "draft": "Your average monthly consumption over the 12 months before this bill (September 2025 to August 2026) is 118.42 units (total 1,421 units / 12). The current month is excluded from this average. This month you used 158 units, which is 39.58 units above the average (+33.4%)."
+  },
+  "Q7": {
+   "answer": "You used 31 units more in summer than in winter: 354 units from June to August 2026 versus 323 units from December 2025 to February 2026. That’s about 10.33 units more per month, with averages of 118.00 units in summer and 107.67 units in winter. The comparison uses the months printed on the bill and includes the current month only if it falls in one of those seasons.",
+   "method": "tool+gpt-6.2-sol",
+   "problems": [],
+   "draft": "Summer (June-August): 354 units (June 2026 197, July 2026 110, August 2026 47). Winter (December-February): 323 units (December 2025 102, January 2026 105, February 2026 116). You use 31 units more in summer than in winter, i.e. about 10.33 units per month (118.00 vs 107.67 average per month). The months used are those printed on the bill, including the current month where it falls in a season."
+  },
+  "Q8": {
+   "answer": "Not every month shows a payment: July 2026 is the only one of the 12 months with no payment recorded, and no billed amount is shown for that month. September 2025 through May 2026 and August 2026 show payments matching the billed amounts to within PKR 1. In June 2026, you paid PKR 3,600 against a bill of PKR 894, likely to clear earlier dues. Your current bill shows no overdue balance carried forward.",
+   "method": "tool+gpt-6.2-sol",
+   "problems": [],
+   "draft": "Not every bill: 1 of the 12 months shown have no payment or a partial payment. The bill shows 12 billing month(s) (September 2025 to August 2026): paid in full (to within PKR 1): September 2025, October 2025, November 2025, December 2025, January 2026, February 2026, March 2026, April 2026, May 2026, August 2026; paid more than the billed amount (likely clearing earlier dues): June 2026 (billed PKR 894, paid PKR 3,600); no payment recorded (blank or 0): July 2026. The current bill shows no arrears carried forward."
+  },
+  "Q9": {
+   "answer": "Your usage went up overall across the last 3 months, but it first fell and then rose. It dropped from 110 units in July 2026 to 47 units in August 2026, a decrease of 63 units, then rose by 111 units to 158 units in September 2026, the current bill month. From July to September, that’s an increase of 48 units, or 43.6%.",
+   "method": "tool+gpt-6.2-sol",
+   "problems": [],
+   "draft": "Overall your consumption went UP over the last 3 months, but not steadily: July 2026: 110, August 2026: 47, September 2026: 158 units (month-to-month changes: August 2026 -63; September 2026 +111). From July 2026 to September 2026 the change is +48 units (+43.6%). The latest of these is the current bill month."
+  },
+  "Q10": {
+   "answer": "The estimate for October 2026 is about 128 units. Using the 13 months printed on the bill, it gives equal weight to 3 results: a 3-month moving average of 105 units, a weighted average of 115 units using weights of 0.2/0.3/0.5, and 163 units from the same month last year to account for seasonal patterns. When tested on 10 months of your bill history, the 3-month moving average was off by about 40 units on average. Treat this as a rough guide, since your actual usage will depend on the weather and how you use your appliances.",
+   "method": "tool+gpt-6.2-sol",
+   "problems": [],
+   "draft": "Estimate: about 128 units for October 2026. This is an estimate, calculated as the equal-weight average of 3 simple methods using the 13 months printed on the bill (3-month moving average: 105; weighted average (0.2/0.3/0.5): 115; seasonal naive (same month last year): 163). The seasonal method uses the same month last year to account for summer/winter patterns. In a back-test on this bill's own history the 3-month moving average was off by about 40 units on average (10 test months), so treat the figure as a rough guide; actual use depends on weather and appliance use."
+  },
+  "Q11": {
+   "answer": "An estimate is to set aside about PKR 2,038.64 each month. That’s the average of the 11 bill amounts shown from September 2025 to August 2026, which total PKR 22,425. It uses billed amounts, not payments, and any overdue balance carried forward may make a month look more expensive than it was. For comparison, this month’s bill amount is PKR 3,267.",
+   "method": "tool+gpt-6.2-sol",
+   "problems": [],
+   "draft": "Set aside about PKR 2,038.64 per month (estimate). This is the average of the 11 monthly bill amounts printed in the bill history (September 2025 to August 2026), which total PKR 22,425. These are billed amounts (not payments), and arrears carried into a bill may make some months look higher than the true monthly cost. For reference, this month's bill is PKR 3,267."
+  },
+  "Q12": {
+   "answer": "The estimate is roughly PKR 971.83 if you use 47 units, as you did in August 2026. It scales this month’s PKR 3,267 bill by the ratio of 47 units to 158 units, using this month’s rates and assuming taxes and adjustments change in proportion to usage. The estimate excludes overdue balances and previous dues. The actual August 2026 bill was PKR 3,198, and your next bill may differ because pricing thresholds, fuel adjustments, and quarterly adjustments can vary from month to month.",
+   "method": "tool+gpt-6.2-sol",
+   "problems": [],
+   "draft": "Estimate: roughly PKR 971.83. Last month (August 2026) you used 47 units versus 158 units this month. I took this month's bill of PKR 3,267, and scaled it by 47/158 units, so taxes and adjustments are assumed proportional to units. For comparison, the bill history shows August 2026's actual bill was PKR 3,198. This excludes arrears/previous dues and assumes this month's rates; slab boundaries, FPA and quarterly adjustments change month to month, so the real bill may differ."
+  }
+ },
+ "LESCO_0005": {
+  "Q1": {
+   "answer": "This is a net-metered (solar) connection. The bill explicitly says “NET METERING CONNECTION” and shows 4 separate meter registers, which is typical of meters that track imports and exports. The history also shows 9 months with negative net units, meaning you exported more solar energy than you imported in those months.",
+   "method": "tool+gpt-6.2-sol",
+   "problems": [],
+   "draft": "This is a net-metered (solar) connection. The bill shows explicit net-metering evidence: \"\"NET METERING CONNECTION\"\"; \"NET METERING CONNECTION\". It also prints 4 separate meter registers (), which is typical of import/export metering. The usage history also contains 9 month(s) with negative net units, meaning exported solar energy exceeded imports."
+  },
+  "Q2": {
+   "answer": "July 2025 had the highest recorded usage, at 781 net units, in the 12 months from July 2025 to June 2026. Because this is a net-metered connection, the bill shows imports minus exports, not total electricity use. Negative values mean you exported more than you imported, not that your usage was negative.",
+   "method": "tool+gpt-6.2-sol",
+   "problems": [],
+   "draft": "In the 12 months before this bill (July 2025 to June 2026), the highest consumption was 781 units in July 2025. Note: this is a net-metered connection, so the history shows NET units (imported minus exported); negative values mean you exported more than you used, not that your usage was negative."
+  },
+  "Q3": {
+   "answer": "No fuel adjustment charge is visible on this bill. There is no FPA or FCA line, so the bill does not show an adjustment amount or a month it applies to.",
+   "method": "tool+gpt-6.2-sol",
+   "problems": [],
+   "draft": "The bill does not show any fuel price adjustment (FPA/FCA) line, so no fuel adjustment is visible on this bill."
+  },
+  "Q4": {
+   "answer": "No late payment surcharge applies to this bill. The amount payable by 2026-07-30 is PKR -54,770, a credit balance, so there is nothing to pay. The bill lists a surcharge of PKR 0 and says “NOT TO BE PAID” both up to and after 03/08/26.",
+   "method": "tool+gpt-6.2-sol",
+   "problems": [],
+   "draft": "No late payment surcharge applies to this bill: the amount payable by the due date (2026-07-30) is PKR -54,770 (a credit balance), so there is nothing to pay. The late-payment section prints: Upto 03/08/26: surcharge 0, payable NOT TO BE PAID; After 03/08/26: surcharge 0, payable NOT TO BE PAID."
+  },
+  "Q5": {
+   "answer": "I can’t tell whether you used more units than in the same month last year. The bill doesn’t clearly show this month’s units, so there’s no current figure to compare.",
+   "method": "tool+gpt-6.2-sol",
+   "problems": [],
+   "draft": "The bill does not clearly print the current month's units, so I cannot compare with last year."
+  },
+  "Q6": {
+   "answer": "Your monthly average was -307.58 net units from July 2025 to June 2026, and this month’s units aren’t clearly shown, so I can’t compare them with the average. The average comes from dividing the total of -3,691 units by 12, excluding the current month. Because this is a net-metered connection, the figures show imports minus exports, so a negative value means you exported more than you imported, not that your usage was negative.",
+   "method": "tool+gpt-6.2-sol",
+   "problems": [],
+   "draft": "Your average monthly consumption over the 12 months before this bill (July 2025 to June 2026) is -307.58 units (total -3,691 units / 12). The current month is excluded from this average. Note: this is a net-metered connection, so the history shows NET units (imported minus exported); negative values mean you exported more than you used, not that your usage was negative."
+  },
+  "Q7": {
+   "answer": "Your summer total was 1,466 net units higher than your winter total, a difference of about 488.67 units per month. Summer totaled 854 units (June 2026: -152 units, July 2025: 781 units, August 2025: 225 units), averaging 284.67 units per month. Winter totaled -612 units (December 2025: -162 units, January 2026: 359 units, February 2026: -809 units), averaging -204.00 units per month. Because this is a net-metered connection, these figures are imports minus exports, and negative values mean you exported more than you imported, not that your usage was negative.",
+   "method": "tool+gpt-6.2-sol",
+   "problems": [],
+   "draft": "Summer (June-August): 854 units (June 2026 -152, July 2025 781, August 2025 225). Winter (December-February): -612 units (December 2025 -162, January 2026 359, February 2026 -809). You use 1,466 units more in summer than in winter, i.e. about 488.67 units per month (284.67 vs -204.00 average per month). Note: this is a net-metered connection, so the history shows NET units (imported minus exported); negative values mean you exported more than you used, not that your usage was negative."
+  },
+  "Q8": {
+   "answer": "Not every bill that required payment shows a payment: July 2025 is the only month of the 12 shown with an amount due but no payment recorded. From August 2025 through June 2026, the bills showed net-metering credits, so no payment was due. The current bill lists previous dues of PKR -75,496, which is a credit in your favour.",
+   "method": "tool+gpt-6.2-sol",
+   "problems": [],
+   "draft": "Not every bill: 1 of the 12 months shown have no payment or a partial payment. The bill shows 12 billing month(s) (July 2025 to June 2026): no payment recorded (blank or 0): July 2025; bill was zero or a credit, so no payment was due: August 2025, September 2025, October 2025, November 2025, December 2025, January 2026, February 2026, March 2026, April 2026, May 2026, June 2026. The current bill carries previous dues of PKR -75,496 (a credit in your favour). Negative bill amounts reflect net-metering credits."
+  },
+  "Q9": {
+   "answer": "Your net units went up overall by 250 units (+62.2%) from April 2026 to June 2026, but the change wasn’t steady. The bill shows -402 units in April 2026, a drop of 1,553 units to -1,955 units in May 2026, and then a rise of 1,803 units to -152 units in June 2026. Because this is a net-metered connection, these figures are imports minus exports, and negative values mean you exported more than you imported, not that your usage was negative.",
+   "method": "tool+gpt-6.2-sol",
+   "problems": [],
+   "draft": "Overall your consumption went UP over the last 3 months, but not steadily: April 2026: -402, May 2026: -1,955, June 2026: -152 units (month-to-month changes: May 2026 -1,553; June 2026 +1,803). From April 2026 to June 2026 the change is +250 units (+62.2%). Note: this is a net-metered connection, so the history shows NET units (imported minus exported); negative values mean you exported more than you used, not that your usage was negative."
+  },
+  "Q10": {
+   "answer": "The estimate for July 2026 is about -266 net units. It gives equal weight to 3 methods based on the 12 months printed on the bill: a 3-month moving average (-836 units), a weighted average (weights of 0.2/0.3/0.5, giving -743 units), and the same month last year (781 units) to account for seasonal patterns. When tested against the bill’s own history, the 3-month moving average was off by about 570 units on average across 9 test months. Treat this as a rough guide, since actual use depends on weather and appliance use. Because this is a net-metered connection, the estimate is for imports minus solar exports, so it can be negative.",
+   "method": "tool+gpt-6.2-sol",
+   "problems": [],
+   "draft": "Estimate: about -266 units for July 2026. This is an estimate, calculated as the equal-weight average of 3 simple methods using the 12 months printed on the bill (3-month moving average: -836; weighted average (0.2/0.3/0.5): -743; seasonal naive (same month last year): 781). The seasonal method uses the same month last year to account for summer/winter patterns. In a back-test on this bill's own history the 3-month moving average was off by about 570 units on average (9 test months), so treat the figure as a rough guide; actual use depends on weather and appliance use. Because this is a net-metered connection, the forecast is for NET units (imports minus solar exports) and may be negative."
+  },
+  "Q11": {
+   "answer": "The bill history gives a monthly estimate of PKR -22,672.33, but that credit figure isn’t a reliable amount to set aside. It’s the average of the 12 bills from July 2025 to June 2026, which total PKR -272,068. Credit amounts in 11 months pull the average down, while averaging only the positive bills gives PKR 35,552.00. These are billed amounts, not payments, and they appear to include carried-forward net-metering credits, while any arrears carried into a bill may make it look higher than the actual cost for that month. For reference, this month’s bill is PKR 20,726.",
+   "method": "tool+gpt-6.2-sol",
+   "problems": [],
+   "draft": "Set aside about PKR -22,672.33 per month (estimate). This is the average of the 12 monthly bill amounts printed in the bill history (July 2025 to June 2026), which total PKR -272,068. 11 of these months show negative (credit) bill amounts, which pull the average down; averaging only the months with a positive bill gives PKR 35,552.00. Because this is a net-metered connection, the printed bill amounts appear to include carried-forward credit balances, so they are not a clean measure of monthly cost. These are billed amounts (not payments), and arrears carried into a bill may make some months look higher than the true monthly cost. For reference, this month's bill is PKR 20,726."
+  },
+  "Q12": {
+   "answer": "I can’t reliably estimate what you’d pay if you matched last month’s usage. June 2026 shows -152 net units, but this bill doesn’t clearly show enough detail on current charges and units to scale the cost.",
+   "method": "tool+gpt-6.2-sol",
+   "problems": [],
+   "draft": "Last month (June 2026) you used -152 units, but this bill's current charges or units are not readable, so I cannot scale the cost."
+  }
+ },
+ "LESCO_0006": {
+  "Q1": {
+   "answer": "This appears to be a standard connection, not a net-metered one. The bill shows a single meter register and no net-metering label, export register, or net-metering credit or benefit. All months in the usage history show positive units, with no exported-energy months shown.",
+   "method": "tool+gpt-6.2-sol",
+   "problems": [],
+   "draft": "This appears to be a standard (non-net-metered) connection. How I can tell: no net-metering label, export register or net-metering benefit/credit line is printed; there is a single meter register; all historical units are positive (no exported-energy months)."
+  },
+  "Q2": {
+   "answer": "August 2025 had the highest consumption, at 440 units, in the 12 months before this bill (August 2025 to July 2026). The current bill month, August 2026, shows 65 units, so including it does not change the answer.",
+   "method": "tool+gpt-6.2-sol",
+   "problems": [],
+   "draft": "In the 12 months before this bill (August 2025 to July 2026), the highest consumption was 440 units in August 2025. The current month (August 2026) used 65 units, so including it does not change the answer."
+  },
+  "Q3": {
+   "answer": "No fuel adjustment charge is visible on this bill. There is no FPA or FCA line, so the bill does not show an adjustment amount or a month it applies to.",
+   "method": "tool+gpt-6.2-sol",
+   "problems": [],
+   "draft": "The bill does not show any fuel price adjustment (FPA/FCA) line, so no fuel adjustment is visible on this bill."
+  },
+  "Q4": {
+   "answer": "If you pay late but by 14 September 2026, the surcharge is PKR 176 and the total is PKR 45,088. If you pay after 14 September 2026, the surcharge is PKR 351 and the total is PKR 45,263. If you pay by the due date of 9 September 2026, the amount is PKR 44,912.",
+   "method": "tool+gpt-6.2-sol",
+   "problems": [],
+   "draft": "If you pay on time by the due date (2026-09-09) you pay PKR 44,912. Late payment adds a surcharge: if paid Upto 14/09/26: surcharge PKR 176, making the total payable PKR 45,088; if paid After 14/09/26: surcharge PKR 351, making the total payable PKR 45,263."
+  },
+  "Q5": {
+   "answer": "No, you used 375 units fewer than in the same month last year, a decrease of 85.2%. You used 65 units in August 2026, compared with 440 units in August 2025.",
+   "method": "tool+gpt-6.2-sol",
+   "problems": [],
+   "draft": "No. You used 65 units in August 2026 versus 440 units in August 2025, 375 units less (-85.2%)."
+  },
+  "Q6": {
+   "answer": "Your monthly average was 275.25 units, and this month's 65 units were 210.25 units below that average, or 76.4% lower. The average is based on 3,303 units over the 12 months from August 2025 to July 2026. It does not include the current month.",
+   "method": "tool+gpt-6.2-sol",
+   "problems": [],
+   "draft": "Your average monthly consumption over the 12 months before this bill (August 2025 to July 2026) is 275.25 units (total 3,303 units / 12). The current month is excluded from this average. This month you used 65 units, which is 210.25 units below the average (-76.4%)."
+  },
+  "Q7": {
+   "answer": "You used 123 units more in summer than in winter, or about 41.00 units more per month. From June to August 2026, you used 640 units, averaging 213.33 units per month. From December 2025 to February 2026, you used 517 units, averaging 172.33 units per month. This comparison uses the months shown on the bill, including the current month, August 2026, in the summer total.",
+   "method": "tool+gpt-6.2-sol",
+   "problems": [],
+   "draft": "Summer (June-August): 640 units (June 2026 350, July 2026 225, August 2026 65). Winter (December-February): 517 units (December 2025 206, January 2026 124, February 2026 187). You use 123 units more in summer than in winter, i.e. about 41.00 units per month (213.33 vs 172.33 average per month). The months used are those printed on the bill, including the current month where it falls in a season."
+  },
+  "Q8": {
+   "answer": "No, the bill shows no payment recorded for 6 of the 12 months from August 2025 to July 2026: October and December 2025, and February, April, June, and July 2026. The bills for August and November 2025 and January 2026 were paid in full, within PKR 1 of the billed amount. You paid more than the billed amount in September 2025 (PKR 25,632 paid versus PKR 23,954 billed), March 2026 (PKR 31,692 versus PKR 31,115), and May 2026 (PKR 48,257 versus PKR 47,317), likely to cover earlier dues. The current bill carries PKR 39,411 in previous dues, which indicates that some earlier amounts were not fully paid.",
+   "method": "tool+gpt-6.2-sol",
+   "problems": [],
+   "draft": "Not every bill: 6 of the 12 months shown have no payment or a partial payment. The bill shows 12 billing month(s) (August 2025 to July 2026): paid in full (to within PKR 1): August 2025, November 2025, January 2026; paid more than the billed amount (likely clearing earlier dues): September 2025 (billed PKR 23,954, paid PKR 25,632), March 2026 (billed PKR 31,115, paid PKR 31,692), May 2026 (billed PKR 47,317, paid PKR 48,257); no payment recorded (blank or 0): October 2025, December 2025, February 2026, April 2026, June 2026, July 2026. The current bill carries previous dues of PKR 39,411, which indicates some earlier amounts were not fully paid."
+  },
+  "Q9": {
+   "answer": "Your consumption went down steadily over the last 3 months, falling by 285 units overall, or 81.4%. You used 350 units in June 2026 and 225 units in July 2026, a drop of 125 units. Usage fell by another 160 units to 65 units in August 2026, the current bill month.",
+   "method": "tool+gpt-6.2-sol",
+   "problems": [],
+   "draft": "Your consumption has gone DOWN steadily over the last 3 months: June 2026: 350, July 2026: 225, August 2026: 65 units (month-to-month changes: July 2026 -125; August 2026 -160). From June 2026 to August 2026 the change is -285 units (-81.4%). The latest of these is the current bill month."
+  },
+  "Q10": {
+   "answer": "The estimate for September 2026 is about 263 units. It uses the 13 months shown on the bill and gives equal weight to 3 methods: a 3-month moving average (213 units), a weighted average with weights of 0.2, 0.3, and 0.5 (170 units), and usage from the same month last year to account for seasonal patterns (407 units). When tested on 10 months of your bill history, the weighted average was off by about 101 units on average. Treat the estimate as a rough guide, since actual use depends on the weather and how you use your appliances.",
+   "method": "tool+gpt-6.2-sol",
+   "problems": [],
+   "draft": "Estimate: about 263 units for September 2026. This is an estimate, calculated as the equal-weight average of 3 simple methods using the 13 months printed on the bill (3-month moving average: 213; weighted average (0.2/0.3/0.5): 170; seasonal naive (same month last year): 407). The seasonal method uses the same month last year to account for summer/winter patterns. In a back-test on this bill's own history the weighted average (0.2/0.3/0.5) was off by about 101 units on average (10 test months), so treat the figure as a rough guide; actual use depends on weather and appliance use."
+  },
+  "Q11": {
+   "answer": "As an estimate, set aside about PKR 27,222.08 per month. That's the average of the 12 bills from August 2025 to July 2026, which totalled PKR 326,665. It uses the amounts billed, not the payments made, and previous dues carried forward can make some bills look higher than the electricity cost for those months. For comparison, this month's bill is PKR 5,501.",
+   "method": "tool+gpt-6.2-sol",
+   "problems": [],
+   "draft": "Set aside about PKR 27,222.08 per month (estimate). This is the average of the 12 monthly bill amounts printed in the bill history (August 2025 to July 2026), which total PKR 326,665. These are billed amounts (not payments), and arrears carried into a bill may make some months look higher than the true monthly cost. For reference, this month's bill is PKR 5,501."
+  },
+  "Q12": {
+   "answer": "The estimate is PKR 19,041.92, excluding previous dues. It takes this month's bill of PKR 5,501 for 65 units and scales it by the ratio of last month's 225 units to this month's 65 units. That assumes this month's rates and that taxes and adjustments rise in proportion to the units used. For comparison, the actual July 2026 bill was PKR 38,441. The actual bill may differ from the estimate because usage can fall into a different rate band, and fuel price and quarterly adjustments can vary from month to month.",
+   "method": "tool+gpt-6.2-sol",
+   "problems": [],
+   "draft": "Estimate: roughly PKR 19,041.92. Last month (July 2026) you used 225 units versus 65 units this month. I took this month's bill of PKR 5,501, and scaled it by 225/65 units, so taxes and adjustments are assumed proportional to units. For comparison, the bill history shows July 2026's actual bill was PKR 38,441. This excludes arrears/previous dues and assumes this month's rates; slab boundaries, FPA and quarterly adjustments change month to month, so the real bill may differ."
+  }
+ }
+}
