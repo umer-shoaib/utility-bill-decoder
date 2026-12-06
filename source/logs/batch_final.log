@@ -2,22 +2,22 @@
 [IESCO_0003] extracting IESCO_0003.png ...
 [IESCO_0005] extracting IESCO_0005.png ...
 [KESC_0002] extracting KESC_0002.png ...
-[IESCO_0005] succeeded in 82s; uncertain=[]
+[IESCO_0005] succeeded in 1s; uncertain=[]
 [KESC_0003] extracting KESC_0003.png ...
-[IESCO_0002] succeeded in 86s; uncertain=[]
+[KESC_0002] succeeded in 1s; uncertain=[]
 [KESC_0005] extracting KESC_0005.png ...
-[KESC_0002] succeeded in 101s; uncertain=[]
+[IESCO_0003] succeeded in 1s; uncertain=[]
 [KESC_0006] extracting KESC_0006.png ...
-[IESCO_0003] succeeded in 103s; uncertain=[]
+[KESC_0003] succeeded in 1s; uncertain=[]
 [LESCO_0001] extracting LESCO_0001.png ...
-[KESC_0005] succeeded in 89s; uncertain=[]
+[IESCO_0002] succeeded in 2s; uncertain=['usage_history', 'total_taxes']
 [LESCO_0002] extracting LESCO_0002.png ...
-[KESC_0003] succeeded in 98s; uncertain=[]
+[KESC_0006] succeeded in 1s; uncertain=[]
 [LESCO_0008] extracting LESCO_0008.png ...
-[LESCO_0001] succeeded in 96s; uncertain=[]
-[KESC_0006] succeeded in 104s; uncertain=[]
-[LESCO_0002] succeeded in 67s; uncertain=[]
-[LESCO_0008] succeeded in 120s; uncertain=[]
+[KESC_0005] succeeded in 1s; uncertain=[]
+[LESCO_0001] succeeded in 1s; uncertain=[]
+[LESCO_0002] succeeded in 1s; uncertain=[]
+[LESCO_0008] succeeded in 1s; uncertain=[]
 wrote ..\..\output\level1.csv
 [IESCO_0002] answering 12 questions ...
 [IESCO_0003] answering 12 questions ...
@@ -31,25 +31,30 @@ wrote ..\..\output\level1.csv
 [LESCO_0008] answering 12 questions ...
 wrote ..\..\output\level2.csv
 {
- "batch_id": "batch_6ff50ed44bcf",
+ "batch_id": "batch_67a7c30061b9",
  "bills": 10,
  "level2_rows": 120,
  "answer_methods": {
   "tool+gpt-5-mini": 118,
   "deterministic": 2
  },
- "uncertain_fields": {},
+ "uncertain_fields": {
+  "IESCO_0002": [
+   "usage_history",
+   "total_taxes"
+  ]
+ },
  "runs": {
-  "IESCO_0002": "run_d71302958a14",
-  "IESCO_0003": "run_bcca7fdea228",
-  "IESCO_0005": "run_35169dda5a62",
-  "KESC_0002": "run_1ad9eed381d0",
-  "KESC_0003": "run_029442b87013",
-  "KESC_0005": "run_a95cc790ecbe",
-  "KESC_0006": "run_bb736a4a3711",
-  "LESCO_0001": "run_6e8e0aa349c8",
-  "LESCO_0002": "run_bd48d656eb24",
-  "LESCO_0008": "run_3c034beb1832"
+  "IESCO_0002": "run_9e14ef60276f",
+  "IESCO_0003": "run_7597110e29ec",
+  "IESCO_0005": "run_86718295cb9f",
+  "KESC_0002": "run_2700cd3a2f78",
+  "KESC_0003": "run_6b43dfab6d82",
+  "KESC_0005": "run_b84b56bd055c",
+  "KESC_0006": "run_69f4af8eb9aa",
+  "LESCO_0001": "run_3e393966836c",
+  "LESCO_0002": "run_5a0e751b1bef",
+  "LESCO_0008": "run_5f7bb485ee2a"
  }
 }
 Both CSV files written and validated.

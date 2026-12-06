@@ -48,3 +48,32 @@ working: gemini-2.5-flash, gemini-3.5/3.6/3.7/3.8-flash, gemini-4-hydrogen, flas
 Because no Gemini Pro model is usable on the free key and the user supplied a paid OpenAI key, the primary
 extractor is now an OpenAI GPT vision model and Gemini Flash (free) is the independent secondary — a cross-provider
 pair, which also gives more independent errors than two models from the same family.
+
+## Session 1 (continued) — 2026-12-06 (Sunday, PKT)
+
+### Prompt 7
+> go ahead with implementation now *(re-issued after the OpenAI key change; the agent then built the full
+> pipeline, UI, tests, benchmark and README — see trajectory.md steps 5-17)*
+
+### Prompt 8
+> how to run this
+
+*Agent action:* explained setup, app start (uvicorn + Next.js), batch CSV command and other CLI commands.
+
+### Prompt 9
+> does this readme contains the detail as requested in the docs @utility-bill-decoder\source\README.md
+> also below is copied from the submission site so make sure its ready for submission
+> *(pasted the submission-site checklist: ZIP layout output/ source/ demo/; allowed models only — Claude Haiku 4.5,
+> gemini-3.5-flash, Gemini 3.5 Flash-Lite, gemini-3.1-flash, Gemini 3.1 Flash-Lite, GPT-4.1 mini, GPT-5 mini;
+> Level 1 ≥ 50 %; no hard-coded test answers; optional demo video)*
+
+*Agent action:* found that the code called non-allowed models (gpt-6.2-sol, gpt-5.4, gemini-4-hydrogen,
+gemini-2.5-flash). Screened the allowed models on the training bills, switched every role to allowed models,
+added an enforced allow-list (`ALLOWED_MODELS`, refused before any request, plus a test), fixed two generic
+mapping rules found by the new benchmark ("NOT TO BE PAID" late panel; units equal to a single register on
+multi-register bills), regenerated both CSVs and the benchmark, rewrote the README AI-usage section.
+
+### Prompt 10
+> is each and everything completed for submission? what else i should do before that ... i am also thinking for
+> demo video can you give me instrction for what like what should i demo what should i say with the test
+> conversation and what tool should i use

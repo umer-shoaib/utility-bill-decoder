@@ -7,6 +7,7 @@ by OCR, or when the verifier reports high confidence. Otherwise the field stays 
 """
 from __future__ import annotations
 
+import copy
 from decimal import Decimal
 
 from PIL import Image
@@ -129,6 +130,17 @@ def apply_verification(resolved_raw: dict, decisions: list[dict], verified: dict
         current = level1_view(resolved_raw).get(f)
         cur_key = str(current.normalize()) if isinstance(current, Decimal) else current
         if cur_key != key:
+            # never accept a re-read that makes the bill's own arithmetic less consistent than the
+            # consensus value it would replace (the verifier can repeat a reader's mistake)
+            from app.verification.rules import rule_balance, run_rules
+            trial = copy.deepcopy(resolved_raw)
+            _override(trial, f, v["printed"])
+            before = rule_balance(run_rules(level1_view(resolved_raw), resolved_raw))
+            after = rule_balance(run_rules(level1_view(trial), trial))
+            if after < before:
+                d["verification"].update(accepted=False, rejected_reason=f"rule balance {before} -> {after}")
+                still.append(f)
+                continue
             _override(resolved_raw, f, v["printed"])
         d["status"] = "verified"
     return still

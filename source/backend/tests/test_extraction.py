@@ -132,3 +132,11 @@ def test_units_equal_to_one_register_is_not_a_total():
     assert json.loads(to_level1(raw).to_json_line())["units_consumed"] is None
     raw["units_consumed"] = "1,319"  # a printed total that is not a single register stays
     assert json.loads(to_level1(raw).to_json_line())["units_consumed"] == 1319
+
+
+def test_units_rows_in_charges_section_are_not_money():
+    raw = raw_ke_standard()
+    raw["line_items"].insert(0, {"label": "UNITS CONSUMED", "printed_amount": "89", "section": "charges",
+                                 "is_subtotal": False, "suggested_type": "energy", "units": None, "rate": None, "period": None})
+    d = json.loads(to_level1(raw).to_json_line())
+    assert {"type": "energy", "amount": 89} not in d["charges"]

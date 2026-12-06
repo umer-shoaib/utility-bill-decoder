@@ -21,7 +21,7 @@ _NOT_LINE = re.compile(
     r"total|net electricity|current bill|grand|payable|arrear|previous dues|remaining dues|opening balance|"
     r"payment|^adjustments?$|installment|instalment|deferred|w\.?\s*e\.?\s*credit|lock open|"
     r"late payment|\bl\.?p\.?\s*surcharge|\blps\b|net metering benefit|outstanding|balance|for current month|"
-    r"^taxes\b( and duties)?[\s\d.%()]*$|^electricity charges$|^govt?\.? charges$|^government charges$",
+    r"^units?\b|units consumed|^taxes\b( and duties)?[\s\d.%()]*$|^electricity charges$|^govt?\.? charges$|^government charges$",
     re.I,
 )
 _SUBSIDY = re.compile(r"subsid|relief|tariff diff|\btd\b|govt\.? support|discount", re.I)

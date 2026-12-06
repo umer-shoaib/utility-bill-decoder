@@ -26,7 +26,7 @@ your-submission/
 
 ## 2. Setup
 
-All commands from the `source/` folder. Windows PowerShell shown; on macOS/Linux use `.venv/bin/python`.
+The official dataset is already in `data/` (`data/test/bills`, `data/test/csv`, `data/train`). All commands from the `source/` folder. Windows PowerShell shown; on macOS/Linux use `.venv/bin/python`.
 
 ```powershell
 # backend
@@ -213,31 +213,42 @@ in-process job manager), `benchmarks/`, `cli.py`, `batch.py`, `service.py`.
 
 ## 8. Results (measured, not official scoring)
 
-Measured on the 5 labelled training bills (90 Level 1 fields, 62 history months) — details in `reports/benchmark.md`:
+All numbers below were produced with the final configuration (allowed models only). Details: `reports/benchmark.md`.
+
+**Training bills (5 bills, 90 Level 1 fields, 62 history months; labels hand-made, evaluation only):**
 
 | Experiment | Level 1 fields | Line items P/R | History months | Unresolved disputes |
 |---|---|---|---|---|
-| E02 primary model only | 90/90 | 1.00/1.00 | 61/62 | n/a |
-| E04 primary + secondary | 90/90 | 1.00/1.00 | 61/62 | 3 |
-| E05 + local OCR evidence | 90/90 | 1.00/1.00 | 61/62 | 2 |
+| E02 primary only (`gemini-3.5-flash-lite`) | 90/90 | 1.00/1.00 | 62/62 | n/a |
+| E04 primary + secondary (`gpt-5-mini`) | 90/90 | 1.00/1.00 | 62/62 | 2 |
+| E05 + local OCR evidence | 90/90 | 1.00/1.00 | 62/62 | 2 |
 | **E09 complete pipeline** | **90/90** | **1.00/1.00** | **62/62** | **0** |
 
-Model screening (single call per model, 5 training bills; `reports/model_screening.md`): gpt-6.2-sol 90/90,
-gemini-3.5-flash 90/90, gemini-4-hydrogen 90/90, gpt-5.4 89/90, gpt-5.5 88/90.
+Single-call screening of the allowed models (`reports/model_screening_allowed.txt`): gemini-3.5-flash-lite 88/90
+fields & 62/62 history, gemini-3.1-flash-lite 88/90 & 62/62, gpt-5-mini 88/90 & 53/62, gpt-4.1-mini 84/90 & 53/62.
+No single model is perfect; the consensus + verification pipeline reaches 90/90 and 62/62.
 
-Final test run (`logs/batch_run2.log`): 10/10 bills extracted, 0 unresolved fields, all consistency rules pass,
-120/120 answers verified (LLM wording accepted by numeric verification). Because the Gemini free-tier daily quota
-ran out during the night, the second reader for KESC_0005, KESC_0006, LESCO_0001, LESCO_0002 and LESCO_0008 was the
-OpenAI fallback `gpt-5.4` (recorded in each run's config/errors).
+**Test bills (final run, `logs/batch_final.log`):** 10/10 bills extracted; every consistency rule passes on all 10;
+120/120 Level 2 rows answered (118 with LLM wording accepted by numeric verification, 2 using the deterministic
+code-written answer after the wording failed verification). One field is flagged uncertain (IESCO_0002
+`total_taxes`: two readers copied the current-bill amount into Taxes; the arithmetic-consistent reading 8516 was
+kept — see the Verification tab).
+
+Lessons that became generic rules (all covered by tests): models can share a copying error (two readers agreeing
+is not proof), OCR only proves a number is printed somewhere (not which field it belongs to), and a re-check by
+the same model can repeat a mistake — so every override must keep the bill's own arithmetic at least as consistent.
 
 Other reports: `reports/train_level2_answers.json` (Level 2 answers on training bills, reviewed by hand),
 `reports/ui_smoke/` (screenshots from the automated browser test, `python -m app.benchmarks.ui_smoke`).
-
 The 5-bill sample is far too small to estimate test accuracy; treat these as regression checks.
 
 Training labels (`data/train/labels/level1_labels.json`) were prepared by hand from the 5 training
 images for evaluation only; they are never read by the inference pipeline. Test bills were never
 labelled or tuned on. Scoring methodology is ours (exact field match; line items as multisets).
+
+**Reproducibility:** the ZIP includes the pipeline's own model/OCR response cache (`cache/llm`, `cache/ocr`, JSON),
+so running the batch command reproduces the submitted CSVs without API calls. Add `--fresh` to recompute
+everything with your own keys (model outputs may then differ slightly).
 
 ## 9. Tests
 
@@ -262,5 +273,6 @@ fail-fast/cache invalidation, image validation and crop coordinate mapping, and 
   OpenAI model (less provider independence when used — recorded per run).
 * PaddleOCR on CPU takes ~1–2 minutes per bill (serialised), so a fresh batch of 10 bills takes
   roughly 15–25 minutes; cached re-runs take seconds.
+* Free-tier Gemini quotas can run out; readers then fall back to OpenAI `gpt-5-mini` / `gpt-4.1-mini` (allowed models).
 * Urdu text is translated by the vision models only; OCR is English/numeric.
 * Local deployment only (images are still sent to remote model APIs).

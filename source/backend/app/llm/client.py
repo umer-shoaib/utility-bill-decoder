@@ -161,9 +161,6 @@ def generate(
     if model not in allowed:
         raise LLMError(f"Model '{model}' is not in the allowed model list ({', '.join(sorted(allowed))}).",
                        True, provider, model)
-    if not s.key_for(provider):
-        raise MissingKeyError(f"Missing API key for provider '{provider}'. Set it in source/.env.",
-                              True, provider, model)
     key = cache_key(v=LLM_CACHE_VERSION, provider=provider, model=model, prompt=prompt, system=system,
                     schema=schema, images=[im.sha256 or str(hash(im.data)) for im in images],
                     reasoning=reasoning)
@@ -176,6 +173,9 @@ def generate(
             return LLMResult(data=hit.get("data"), text=hit.get("text", ""), provider=provider, model=model,
                              cached=True, usage=hit.get("usage", {}))
 
+    if not s.key_for(provider):  # checked after the cache so cached runs reproduce without keys
+        raise MissingKeyError(f"Missing API key for provider '{provider}'. Set it in source/.env.",
+                              True, provider, model)
     last: Exception | None = None
     attempts = 0
     for attempt in range(s.max_retries + 1):

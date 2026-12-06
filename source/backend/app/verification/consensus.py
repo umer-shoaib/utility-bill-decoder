@@ -28,6 +28,10 @@ FIELD_SOURCES: dict[str, str] = {
 NUMERIC = {"sanctioned_load_kw", "previous_reading", "current_reading", "units_consumed", "total_charges",
            "total_taxes", "current_bill", "arrears", "payable_within_due_date", "payable_after_due_date"}
 TEXTUAL = {"tariff"}
+_DUP_SUSPECT = {"total_taxes": ("current_bill", "payable_within_due_date", "payable_after_due_date", "total_charges"),
+                "total_charges": ("payable_within_due_date", "payable_after_due_date")}
+_TOTALS = ("total_charges", "total_taxes", "current_bill", "arrears", "payable_within_due_date",
+           "payable_after_due_date")
 MARGIN = 0.5
 
 
@@ -96,14 +100,26 @@ def decide_fields(cands: list[dict], ocr: OCRIndex | None) -> tuple[dict, list[d
             sv = level1_view(sub)
             rb = rule_balance(run_rules(sv, sub))
             ocr_s = _ocr_support(f, views[i0], ocr)
+            # OCR only proves a number is printed somewhere: no credit when this reading's value merely
+            # duplicates a different total of the same reading (e.g. taxes read as the current bill amount)
+            if f in NUMERIC and views[i0].get(f) is not None and any(
+                    g != f and views[i0].get(g) == views[i0].get(f) for g in _TOTALS):
+                ocr_s = 0.0
             is_null = views[i0].get(f) is None if f != "line_items" else False
-            score = len(idxs) * 1.0 + ocr_s + 0.75 * rb / 3 - (0.25 if is_null and len(groups) > 1 else 0)
+            # implausible copy: a subtotal equal to the whole bill / payable of the same reading
+            dup = f in _DUP_SUSPECT and views[i0].get(f) is not None and any(
+                views[i0].get(g) == views[i0].get(f) for g in _DUP_SUSPECT[f])
+            score = (len(idxs) * 1.0 + ocr_s + 0.75 * rb / 3 - (0.25 if is_null and len(groups) > 1 else 0)
+                     - (1.5 if dup and len(groups) > 1 else 0))
             scored.append({"value": val, "candidates": [cands[i]["source"] for i in idxs], "votes": len(idxs),
                            "ocr_support": ocr_s, "rule_balance": rb, "score": round(score, 3), "idx": i0})
         scored.sort(key=lambda s: (-s["score"], s["idx"]))
         win = scored[0]
         status = "agreed" if len(scored) == 1 else "resolved"
-        if len(scored) > 1 and win["score"] - scored[1]["score"] < MARGIN:
+        # No strict majority among independent readers (e.g. 1 vs 1) -> always ask the next reader / re-check;
+        # otherwise the evidence score must win by a clear margin.
+        no_majority = win["votes"] * 2 <= len(cands)
+        if len(scored) > 1 and (no_majority or win["score"] - scored[1]["score"] < MARGIN):
             status = "disputed"
             unresolved.append(f)
         base[FIELD_SOURCES[f]] = copy.deepcopy(cands[win["idx"]]["raw"].get(FIELD_SOURCES[f]))

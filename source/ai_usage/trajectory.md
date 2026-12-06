@@ -61,3 +61,23 @@ during the session, in order. Exact user prompts are in `coding_prompts.md`; eve
 17. Headless-browser UI smoke test (Playwright) against the real backend: all tabs, chat, export panel; no
     console errors (`reports/ui_smoke/`). Exported the sanitised API interaction history
     (`ai_usage/api_interactions.jsonl`, 118 real calls) and verified no API key appears anywhere outside `.env`.
+
+## 2026-12-06 early morning — allowed-model switch (submission-site rules)
+18. The submission site restricts the models the code may call (Claude Haiku 4.5, gemini-3.5-flash,
+    gemini-3.5-flash-lite, gemini-3.1-flash, gemini-3.1-flash-lite, gpt-4.1-mini, gpt-5-mini). The code used
+    other models, so: screened the available allowed models on the training bills
+    (`reports/model_screening_allowed.txt`: flash-lite models 88/90 + 62/62 history; gpt-5-mini 88/90 + 53/62;
+    gpt-4.1-mini 84/90), re-assigned every role (primary gemini-3.5-flash-lite, secondary gpt-5-mini, tie-breaker
+    gemini-3.1-flash-lite, verifier/reasoning gpt-5-mini, fallbacks gpt-4.1-mini/gpt-5-mini) and added an enforced
+    `ALLOWED_MODELS` allow-list (refused before any request; tested).
+19. New benchmark errors → generic mapper rules (tests added): combined "Taxes 15.24 %" summary line is not a tax item;
+    a late-payment panel printing "NOT TO BE PAID" has no late payable; on multi-register bills a "units consumed"
+    equal to one register's units is not a printed total; "UNITS CONSUMED" rows in a charges section are not money.
+20. Reviewed consistency-rule failures in the regenerated test outputs (no answers were edited or hard-coded).
+    Two failures exposed generic consensus weaknesses, fixed in code with tests:
+    * 1-vs-1 disagreements were sometimes settled by score alone → now always consult the tie-breaker;
+    * OCR "support" for a value that merely duplicates another total of the same reading no longer counts, and a
+      subtotal equal to the whole bill/payable is penalised as an implausible copy (two readers shared that error);
+    * the targeted crop re-check may not override a value if that makes the bill's arithmetic less consistent.
+    Final: training benchmark 90/90 fields, 62/62 history in every configuration (E09: 0 unresolved); test run 10/10
+    bills with all consistency rules passing, 1 field flagged uncertain, 120/120 answers.
