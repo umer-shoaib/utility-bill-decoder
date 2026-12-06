@@ -1,0 +1,219 @@
+1
+00:00:01,240 --> 00:00:04,440
+This is my sample app, which I name it Tariff Tutor.
+
+2
+00:00:04,680 --> 00:00:09,040
+What it does is it does read K electric Glasgow and other bills.
+
+3
+00:00:09,320 --> 00:00:13,000
+So it pulls out the data and answer the questions along with what's on
+
+4
+00:00:13,001 --> 00:00:17,560
+the bill. So here we have some system status that represents like
+
+5
+00:00:17,561 --> 00:00:20,360
+what's on. And if there is anything wrong with the whole system because we
+
+6
+00:00:20,400 --> 00:00:24,920
+are using multiple API. We are using two APN OpenAI models
+
+7
+00:00:24,960 --> 00:00:27,640
+GPT and GPT 4.1 each.
+
+8
+00:00:28,360 --> 00:00:30,440
+It read each bill independently.
+
+9
+00:00:30,441 --> 00:00:33,960
+We also have a local OCR that kind of double checks each and everything.
+
+10
+00:00:34,560 --> 00:00:37,560
+Other than that, we also have a light and dark mode.
+
+11
+00:00:37,640 --> 00:00:39,720
+If we click on here and here,
+
+12
+00:00:40,000 --> 00:00:42,640
+we can, you know, simply switch between the light and dark.
+
+13
+00:00:42,840 --> 00:00:45,760
+So let's go with the light mode for now.
+
+14
+00:00:46,240 --> 00:00:48,760
+Let me open the folder.
+
+15
+00:00:49,760 --> 00:00:53,920
+So after uploading this here you can see the extracted detail dates,
+
+16
+00:00:54,160 --> 00:00:56,680
+reading unit charges, taxes,
+
+17
+00:00:56,720 --> 00:00:59,040
+amount payable. And you know, as you can see,
+
+18
+00:00:59,041 --> 00:01:01,160
+the personal data has been, you know,
+
+19
+00:01:01,840 --> 00:01:04,120
+eradicated. So we cannot, you know, see that.
+
+20
+00:01:05,720 --> 00:01:09,360
+As you can also see, we have like multiple tabs over here for where
+
+21
+00:01:09,361 --> 00:01:12,400
+we can see additional data. If I go to the tab folder,
+
+22
+00:01:12,760 --> 00:01:17,480
+it contains every charge and text line explaining in simple English.
+
+23
+00:01:18,080 --> 00:01:21,520
+Other than that, we also have a history tab. It represents like a usage
+
+24
+00:01:21,521 --> 00:01:25,000
+history, you know, payment records and forecasted other details as well.
+
+25
+00:01:25,400 --> 00:01:27,520
+Then we also have a verification.
+
+26
+00:01:27,720 --> 00:01:32,120
+This shows how each value was checked. And what each leader saw in the
+
+27
+00:01:32,121 --> 00:01:36,840
+OCR confirmed with the OCR confirmation and arithmetic and
+
+28
+00:01:36,841 --> 00:01:40,760
+mathematical checks as well. Then we also have an AI portion.
+
+29
+00:01:41,000 --> 00:01:44,280
+The math is done by the code. The AI only writes the wording and
+
+30
+00:01:44,320 --> 00:01:46,640
+you know every number is verified against the bill.
+
+31
+00:01:46,840 --> 00:01:51,360
+So, you know, let me type something. We can we can
+
+32
+00:01:51,361 --> 00:01:53,560
+also use one over here. Or we can, let's say.
+
+33
+00:02:01,920 --> 00:02:05,880
+So here you can see the response we asked about like about our taxes.
+
+34
+00:02:05,881 --> 00:02:09,680
+And it gave us about the detail on that part.
+
+35
+00:02:10,680 --> 00:02:12,760
+So it's also have a, you know, chat feature.
+
+36
+00:02:13,080 --> 00:02:16,120
+other than that. we also have this generate CSV.
+
+37
+00:02:16,360 --> 00:02:20,640
+Option as well. Let's get response to that and then we will go there.
+
+38
+00:02:20,680 --> 00:02:22,760
+Okay. Here you can see it's you know,
+
+39
+00:02:23,160 --> 00:02:26,400
+it is the response for that. So other thing,
+
+40
+00:02:26,600 --> 00:02:28,920
+other thing we have here is the generate CSVs.
+
+41
+00:02:29,320 --> 00:02:31,360
+Here we can, you know, run batches.
+
+42
+00:02:31,361 --> 00:02:34,000
+And you know, we also have a download button as well.
+
+43
+00:02:35,760 --> 00:02:38,840
+Let me do a, you know, fresh run so that we can show you
+
+44
+00:02:38,841 --> 00:02:41,000
+the results. It's running.
+
+45
+00:02:42,000 --> 00:02:45,440
+So this one click generates, you know, both the files for all the,
+
+46
+00:02:45,480 --> 00:02:47,640
+you know, ten sample details.
+
+47
+00:02:47,641 --> 00:02:51,640
+We can also upload our own as well. So the first run kind of
+
+48
+00:02:51,680 --> 00:02:55,200
+takes 15 to 20, 25 minutes due to OCR call,
+
+49
+00:02:55,240 --> 00:02:57,840
+you know, an open API call and other stuff.
+
+50
+00:02:57,841 --> 00:03:00,520
+So let's for now, you know, use the. Seven.
+
+51
+00:03:01,520 --> 00:03:05,520
+As you can see, it is succeeded. And we have all the,
+
+52
+00:03:05,560 --> 00:03:08,080
+you know, output here. Oh,
+
+53
+00:03:08,560 --> 00:03:11,640
+and we can simply see the files over here and we can simply download
+
+54
+00:03:11,641 --> 00:03:14,360
+it. And it's all. So in the output folder.
+
+55
+00:03:14,720 --> 00:03:15,560
+So that's all.

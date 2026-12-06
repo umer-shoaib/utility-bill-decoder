@@ -1,0 +1,1 @@
+{"data": {"intent": "tax_share", "threshold": null}, "text": "{\"intent\":\"tax_share\",\"threshold\":null}", "usage": {"input_tokens": 313, "output_tokens": 51}, "model": "gpt-5-mini", "provider": "openai"}
