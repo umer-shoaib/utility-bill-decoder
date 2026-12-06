@@ -19,20 +19,30 @@ node_modules/
 out/
 build/
 dist/
+*.tsbuildinfo
 
-# Runtime artifacts (reproducible)
-source/cache/
-source/logs/*.jsonl
+# Runtime state (reproducible). The model-response cache (source/cache/llm, JSON, allowed models only)
+# IS committed so the CSVs can be reproduced without API keys.
+source/cache/*
+!source/cache/llm/
 source/*.db
 source/*.sqlite
+source/logs/*.jsonl
+source/logs/uvicorn.log
+source/logs/next.log
+source/logs/batch_run1.log
+source/logs/batch_run2.log
+
+# Privacy: real customer bills (partly redacted) and anything showing their full text/images are NOT published.
+# Judges place the official dataset in source/data/{train,test}/bills (see README).
+source/data/train/bills/*
+source/data/test/bills/*
+!source/data/**/.gitkeep
+source/reports/ui_smoke/
+demo/_raw/
 
 # OS / editor
 .DS_Store
 Thumbs.db
 .vscode/
 .idea/
-
-# local server logs (keep batch logs as run evidence)
-source/logs/uvicorn.log
-source/logs/next.log
-source/logs/batch_run1.log

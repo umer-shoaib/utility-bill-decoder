@@ -1,6 +1,6 @@
 """Build the submission ZIP:  your-submission.zip = output/ + source/ (+ demo/ if present).
 
-Usage (from utility-bill-decoder/):  source/.venv/Scripts/python source/tools/package_submission.py ../your-submission.zip
+Usage (from utility-bill-decoder/):  source/.venv/Scripts/python source/tools/package_submission.py ../your-submission.zip [--github]
 
 Excludes secrets and dependencies (.env, .venv, node_modules, .next, __pycache__, caches of tools), local
 databases and copied images. The pipeline's own model/OCR cache (cache/llm, cache/ocr: JSON) IS included so a
@@ -44,9 +44,10 @@ def keep(p: Path) -> bool:
     return True
 
 
-def main(out: Path) -> None:
+def main(out: Path, with_source: bool = True) -> None:
     files = [p for p in sorted((ROOT / "output").rglob("*")) if p.is_file()]
-    files += [p for p in sorted(SRC.rglob("*")) if p.is_file() and keep(p)]
+    if with_source:
+        files += [p for p in sorted(SRC.rglob("*")) if p.is_file() and keep(p)]
     demo = ROOT / "demo"
     if demo.exists():
         files += [p for p in sorted(demo.rglob("*")) if p.is_file() and p.suffix.lower() in (".mp4", ".webm", ".mov")]
@@ -66,4 +67,5 @@ def main(out: Path) -> None:
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]).resolve())
+    # --github: code is shared via the public repo, so the ZIP holds only output/ (and demo/)
+    main(Path(sys.argv[1]).resolve(), with_source="--github" not in sys.argv)

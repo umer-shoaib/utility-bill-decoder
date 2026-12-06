@@ -26,7 +26,9 @@ your-submission/
 
 ## 2. Setup
 
-The official dataset is already in `data/` (`data/test/bills`, `data/test/csv`, `data/train`). All commands from the `source/` folder. Windows PowerShell shown; on macOS/Linux use `.venv/bin/python`.
+**Dataset:** the CSV templates are in `data/test/csv/`. The bill images are real customer bills, so they are not
+published in the public repository: copy the official images into `data/test/bills/` (10 test bills) and
+`data/train/bills/` (5 training bills) before running. All commands from the `source/` folder. Windows PowerShell shown; on macOS/Linux use `.venv/bin/python`.
 
 ```powershell
 # backend
@@ -246,8 +248,10 @@ Training labels (`data/train/labels/level1_labels.json`) were prepared by hand f
 images for evaluation only; they are never read by the inference pipeline. Test bills were never
 labelled or tuned on. Scoring methodology is ours (exact field match; line items as multisets).
 
-**Reproducibility:** the ZIP includes the pipeline's own model/OCR response cache (`cache/llm`, `cache/ocr`, JSON),
-so running the batch command reproduces the submitted CSVs without API calls. Add `--fresh` to recompute
+**Reproducibility:** the repository includes the pipeline's own model-response cache (`cache/llm`, JSON, allowed
+models only; content-addressed by image hash + model + prompt), so with the official images in `data/test/bills`
+the batch command reproduces the submitted CSVs without API keys (verified: byte-identical output). Local OCR
+re-runs on first use (~1–2 min per bill; its text cache is not published because it contains full bill text). Add `--fresh` to recompute
 everything with your own keys (model outputs may then differ slightly).
 
 ## 9. Tests
