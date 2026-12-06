@@ -1,0 +1,4 @@
+E02 primary only: {"bills": 5, "field_accuracy": 0.9889, "fields_correct": 89, "fields_total": 90, "line_item_precision": 1.0, "line_item_recall": 1.0, "missing": 0, "hallucinated": 1, "history_correct": "62/62", "wall_seconds": 69.4}
+E04 primary+secondary: {"bills": 5, "field_accuracy": 0.9889, "fields_correct": 89, "fields_total": 90, "line_item_precision": 1.0, "line_item_recall": 1.0, "missing": 0, "hallucinated": 1, "history_correct": "62/62", "wall_seconds": 449.0}
+E05 primary+secondary+OCR: {"bills": 5, "field_accuracy": 0.9889, "fields_correct": 89, "fields_total": 90, "line_item_precision": 1.0, "line_item_recall": 1.0, "missing": 0, "hallucinated": 1, "history_correct": "62/62", "wall_seconds": 4.9}
+E09 complete pipeline: {"bills": 5, "field_accuracy": 0.9778, "fields_correct": 88, "fields_total": 90, "line_item_precision": 1.0, "line_item_recall": 1.0, "missing": 0, "hallucinated": 2, "history_correct": "62/62", "wall_seconds": 35.5}

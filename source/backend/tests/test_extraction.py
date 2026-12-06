@@ -114,3 +114,21 @@ def test_dumps_decimal_numbers_not_strings():
     s = dumps_decimal({"a": D("1054.00"), "b": D("-0.53"), "c": None, "d": [D("3")]})
     assert s == '{"a":1054.00,"b":-0.53,"c":null,"d":[3]}'
     assert json.loads(s)["a"] == 1054.0
+
+
+def test_not_to_be_paid_overrides_numeric_zero_in_late_panel():
+    raw = raw_ke_standard()
+    raw["late_payment"] = [{"label": "L.P", "deadline": "Upto", "surcharge": "0", "payable": "0"},
+                           {"label": "after", "deadline": "After", "surcharge": None, "payable": "NOT TO BE PAID"}]
+    assert json.loads(to_level1(raw).to_json_line())["payable_after_due_date"] is None
+
+
+def test_units_equal_to_one_register_is_not_a_total():
+    raw = raw_ke_standard()
+    raw["meter_registers"] = [
+        {"label": "1", "multiplier": "1", "previous_reading": "11561", "current_reading": "12578", "units": "1,017", "mdi": None},
+        {"label": "2", "multiplier": "1", "previous_reading": "3260", "current_reading": "3562", "units": "302", "mdi": None}]
+    raw["units_consumed"] = "1,017"
+    assert json.loads(to_level1(raw).to_json_line())["units_consumed"] is None
+    raw["units_consumed"] = "1,319"  # a printed total that is not a single register stays
+    assert json.loads(to_level1(raw).to_json_line())["units_consumed"] == 1319

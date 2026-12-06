@@ -107,7 +107,12 @@ def single_register(raw: dict) -> dict | None:
 
 
 def highest_late_payable(raw: dict) -> Decimal | None:
-    vals = [parse_amount(t.get("payable")) for t in raw.get("late_payment") or []]
+    tiers = raw.get("late_payment") or []
+    # A bill that prints "NOT TO BE PAID" for the late amount (credit balance) has no late payable;
+    # any numeric '0' in that panel is the L.P surcharge, not a payable.
+    if any(re.search(r"not\s*to\s*be\s*paid", str(t.get("payable") or ""), re.I) for t in tiers):
+        return None
+    vals = [parse_amount(t.get("payable")) for t in tiers]
     vals = [v for v in vals if v is not None]
     return max(vals) if vals else None
 
@@ -118,6 +123,12 @@ def to_level1(raw: dict) -> Level1:
     units = parse_amount(raw.get("units_consumed"))
     if units is None and reg is not None:
         units = parse_amount(reg.get("units"))
+    # With several registers, a "units consumed" equal to just one register's units is that register's
+    # figure, not a printed monthly total -> no defensible single value (documented convention).
+    reg_units = [parse_amount(r.get("units")) for r in raw.get("meter_registers") or []]
+    reg_units = [u for u in reg_units if u not in (None, 0)]
+    if units is not None and len(reg_units) >= 2 and units in reg_units and units != sum(reg_units):
+        units = None
     tariff = (raw.get("tariff") or "").strip() or None
     return Level1(
         provider=raw.get("provider") if raw.get("provider") in ("KE", "LESCO", "IESCO") else None,

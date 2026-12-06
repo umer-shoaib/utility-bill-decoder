@@ -6,15 +6,15 @@
   },
   "aggregate": {
    "bills": 5,
-   "field_accuracy": 1.0,
-   "fields_correct": 90,
+   "field_accuracy": 0.9889,
+   "fields_correct": 89,
    "fields_total": 90,
    "line_item_precision": 1.0,
    "line_item_recall": 1.0,
    "missing": 0,
-   "hallucinated": 0,
-   "history_correct": "61/62",
-   "wall_seconds": 2.7
+   "hallucinated": 1,
+   "history_correct": "62/62",
+   "wall_seconds": 69.4
   },
   "errors": {},
   "notes": {}
@@ -27,29 +27,24 @@
   },
   "aggregate": {
    "bills": 5,
-   "field_accuracy": 1.0,
-   "fields_correct": 90,
+   "field_accuracy": 0.9889,
+   "fields_correct": 89,
    "fields_total": 90,
    "line_item_precision": 1.0,
    "line_item_recall": 1.0,
    "missing": 0,
-   "hallucinated": 0,
-   "history_correct": "61/62",
-   "wall_seconds": 374.3
+   "hallucinated": 1,
+   "history_correct": "62/62",
+   "wall_seconds": 449.0
   },
   "errors": {},
   "notes": {
    "IESCO_0004": {
-    "unresolved": [
-     "tariff",
-     "usage_history"
-    ],
+    "unresolved": [],
     "failed_rules": []
    },
    "KESC_0004": {
-    "unresolved": [
-     "usage_history"
-    ],
+    "unresolved": [],
     "failed_rules": []
    },
    "KESC_0008": {
@@ -57,11 +52,16 @@
     "failed_rules": []
    },
    "LESCO_0005": {
-    "unresolved": [],
+    "unresolved": [
+     "tariff",
+     "payable_after_due_date"
+    ],
     "failed_rules": []
    },
    "LESCO_0006": {
-    "unresolved": [],
+    "unresolved": [
+     "sanctioned_load_kw"
+    ],
     "failed_rules": []
    }
   }
@@ -74,28 +74,24 @@
   },
   "aggregate": {
    "bills": 5,
-   "field_accuracy": 1.0,
-   "fields_correct": 90,
+   "field_accuracy": 0.9889,
+   "fields_correct": 89,
    "fields_total": 90,
    "line_item_precision": 1.0,
    "line_item_recall": 1.0,
    "missing": 0,
-   "hallucinated": 0,
-   "history_correct": "61/62",
-   "wall_seconds": 39.9
+   "hallucinated": 1,
+   "history_correct": "62/62",
+   "wall_seconds": 4.9
   },
   "errors": {},
   "notes": {
    "IESCO_0004": {
-    "unresolved": [
-     "tariff"
-    ],
+    "unresolved": [],
     "failed_rules": []
    },
    "KESC_0004": {
-    "unresolved": [
-     "usage_history"
-    ],
+    "unresolved": [],
     "failed_rules": []
    },
    "KESC_0008": {
@@ -103,7 +99,9 @@
     "failed_rules": []
    },
    "LESCO_0005": {
-    "unresolved": [],
+    "unresolved": [
+     "tariff"
+    ],
     "failed_rules": []
    },
    "LESCO_0006": {
@@ -119,15 +117,15 @@
   },
   "aggregate": {
    "bills": 5,
-   "field_accuracy": 1.0,
-   "fields_correct": 90,
+   "field_accuracy": 0.9778,
+   "fields_correct": 88,
    "fields_total": 90,
    "line_item_precision": 1.0,
    "line_item_recall": 1.0,
    "missing": 0,
-   "hallucinated": 0,
+   "hallucinated": 2,
    "history_correct": "62/62",
-   "wall_seconds": 80.2
+   "wall_seconds": 35.5
   },
   "errors": {},
   "notes": {
