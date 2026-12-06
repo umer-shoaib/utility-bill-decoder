@@ -13,7 +13,8 @@ SOURCE_DIR = BACKEND_DIR.parent
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
-        env_file=str(SOURCE_DIR / ".env"), env_file_encoding="utf-8", extra="ignore"
+        env_file=str(SOURCE_DIR / ".env"), env_file_encoding="utf-8", extra="ignore",
+        env_ignore_empty=True,  # an empty value (e.g. CACHE_DIR=) means "use the default"
     )
 
     # --- model providers -------------------------------------------------

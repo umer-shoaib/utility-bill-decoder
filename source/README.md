@@ -21,7 +21,7 @@ your-submission/
 | OS tested | Windows 11 Enterprise (should also work on macOS/Linux) |
 | Python | **3.12.8** — pinned packages in `backend/requirements.txt`, full lock in `backend/requirements.lock.txt` |
 | Node.js / npm | **22.17.1** / 10.9.2 — `frontend/package.json` (exact versions) + `frontend/package-lock.json` |
-| Key Python packages | openai 3.65.0, google-genai 3.7.0, langgraph 1.2.25, fastapi 0.165.2, uvicorn 0.55.0, pydantic 2.14.4, SQLAlchemy 2.1.10, typer 0.29.3, opencv-python-headless 5.1.0.95, pillow 13.0.0, paddleocr 3.8.0, paddlepaddle 3.3.1 (CPU), pytest 9.2.0 |
+| Key Python packages | openai 3.65.0, langgraph 1.2.25, fastapi 0.165.2, uvicorn 0.55.0, pydantic 2.14.4, SQLAlchemy 2.1.10, typer 0.29.3, opencv-python-headless 5.1.0.95, pillow 13.0.0, paddleocr 3.8.0, paddlepaddle 3.3.1 (CPU), pytest 9.2.0 |
 | Key frontend packages | next 16.5.0, react 19.3.1, tailwindcss 4.3.3, shadcn/ui (Base UI 1.9.0), recharts 3.11.3, lucide-react 1.88.0, typescript 5.9.3 |
 
 ## 2. Setup
