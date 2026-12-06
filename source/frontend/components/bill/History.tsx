@@ -35,14 +35,14 @@ export function History({ data, forecast }: { data: Analytics | null; forecast: 
                   />
                   <Bar dataKey="value" radius={[3, 3, 0, 0]}>
                     {rows.map((r) => (
-                      <Cell key={r.month} fill={r.missing ? "#d4d4d8" : r.current ? "#0f172a" : (r.units ?? 0) < 0 ? "#059669" : "#64748b"} />
+                      <Cell key={r.month} fill={r.missing ? "#d4d4d8" : r.current ? "#d97706" : (r.units ?? 0) < 0 ? "#059669" : "#64748b"} />
                     ))}
                   </Bar>
                 </BarChart>
               </ResponsiveContainer>
             </div>
           )}
-          <p className="px-2 text-xs text-muted-foreground">Dark bar = current bill month{hasNeg ? " · green = negative net units (more exported than imported)" : ""}.</p>
+          <p className="px-2 text-xs text-muted-foreground">Orange bar = current bill month{hasNeg ? " · green = negative net units (more exported than imported)" : ""}.</p>
         </CardContent>
       </Card>
 

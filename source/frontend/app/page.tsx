@@ -9,6 +9,7 @@ import { ExportPanel } from "@/components/bill/ExportPanel";
 import { History } from "@/components/bill/History";
 import { Overview } from "@/components/bill/Overview";
 import { Sidebar } from "@/components/bill/Sidebar";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { Verification } from "@/components/bill/Verification";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
@@ -120,7 +121,10 @@ export default function Home() {
             <p className="text-xs text-muted-foreground">Understand your K-Electric, LESCO or IESCO bill</p>
           </div>
         </div>
-        <Button variant={tab === "export" ? "default" : "outline"} size="sm" onClick={() => setTab("export")}><Sparkles /> Generate CSVs</Button>
+        <div className="flex items-center gap-2">
+          <ThemeToggle />
+          <Button variant={tab === "export" ? "default" : "outline"} size="sm" onClick={() => setTab("export")}><Sparkles /> Generate CSVs</Button>
+        </div>
       </header>
 
       <div className="flex flex-col gap-4 lg:flex-row">
