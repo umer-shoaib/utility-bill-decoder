@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { Loader2, RefreshCw, Sparkles, TriangleAlert, Zap } from "lucide-react";
+import { GraduationCap, Loader2, RefreshCw, Sparkles, TriangleAlert, Zap } from "lucide-react";
 import { BillImage } from "@/components/bill/BillImage";
 import { Charges } from "@/components/bill/Charges";
 import { Chat } from "@/components/bill/Chat";
@@ -114,10 +114,10 @@ export default function Home() {
     <div className="mx-auto flex w-full max-w-[1600px] flex-col gap-4 p-4">
       <header className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <div className="flex size-9 items-center justify-center rounded-xl bg-primary text-primary-foreground"><Zap className="size-5" /></div>
+          <div className="flex size-9 items-center justify-center rounded-xl bg-primary text-primary-foreground"><GraduationCap className="size-5" /></div>
           <div>
-            <h1 className="text-lg font-semibold leading-tight">WattWise AI</h1>
-            <p className="text-xs text-muted-foreground">Utility bill decoder for K-Electric, LESCO and IESCO</p>
+            <h1 className="text-lg font-semibold leading-tight">Tariff Tutor</h1>
+            <p className="text-xs text-muted-foreground">Understand your K-Electric, LESCO or IESCO bill</p>
           </div>
         </div>
         <Button variant={tab === "export" ? "default" : "outline"} size="sm" onClick={() => setTab("export")}><Sparkles /> Generate CSVs</Button>

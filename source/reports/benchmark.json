@@ -6,17 +6,21 @@
   },
   "aggregate": {
    "bills": 5,
-   "field_accuracy": 1.0,
-   "fields_correct": 90,
+   "field_accuracy": 0.9778,
+   "fields_correct": 88,
    "fields_total": 90,
    "line_item_precision": 1.0,
    "line_item_recall": 1.0,
-   "missing": 0,
+   "missing": 1,
    "hallucinated": 0,
-   "history_correct": "62/62",
+   "history_correct": "32/62",
    "wall_seconds": 2.5
   },
-  "errors": {},
+  "errors": {
+   "LESCO_0005": [
+    "tariff: pred='A-1fb(03)T' gold='A-1b(03)T'"
+   ]
+  },
   "notes": {}
  },
  "E04": {
@@ -27,33 +31,47 @@
   },
   "aggregate": {
    "bills": 5,
-   "field_accuracy": 1.0,
-   "fields_correct": 90,
+   "field_accuracy": 0.9778,
+   "fields_correct": 88,
    "fields_total": 90,
-   "line_item_precision": 1.0,
+   "line_item_precision": 0.9524,
    "line_item_recall": 1.0,
    "missing": 0,
    "hallucinated": 0,
-   "history_correct": "62/62",
-   "wall_seconds": 3.5
+   "history_correct": "61/62",
+   "wall_seconds": 3.4
   },
-  "errors": {},
+  "errors": {
+   "LESCO_0005": [
+    "tariff: pred='A-1fb(03)T' gold='A-1b(03)T'",
+    "charges: pred=[('subsidy', Decimal('-75496'))] gold=[]"
+   ]
+  },
   "notes": {
    "IESCO_0004": {
     "unresolved": [],
     "failed_rules": []
    },
    "KESC_0004": {
-    "unresolved": [],
+    "unresolved": [
+     "payable_after_due_date",
+     "usage_history"
+    ],
     "failed_rules": []
    },
    "KESC_0008": {
-    "unresolved": [],
+    "unresolved": [
+     "usage_history"
+    ],
     "failed_rules": []
    },
    "LESCO_0005": {
     "unresolved": [
-     "tariff"
+     "tariff",
+     "line_items",
+     "total_taxes",
+     "current_bill",
+     "arrears"
     ],
     "failed_rules": []
    },
@@ -73,33 +91,47 @@
   },
   "aggregate": {
    "bills": 5,
-   "field_accuracy": 1.0,
-   "fields_correct": 90,
+   "field_accuracy": 0.9778,
+   "fields_correct": 88,
    "fields_total": 90,
-   "line_item_precision": 1.0,
+   "line_item_precision": 0.9524,
    "line_item_recall": 1.0,
    "missing": 0,
    "hallucinated": 0,
-   "history_correct": "62/62",
-   "wall_seconds": 3.1
+   "history_correct": "60/62",
+   "wall_seconds": 3.4
   },
-  "errors": {},
+  "errors": {
+   "LESCO_0005": [
+    "tariff: pred='A-1fb(03)T' gold='A-1b(03)T'",
+    "charges: pred=[('subsidy', Decimal('-75496'))] gold=[]"
+   ]
+  },
   "notes": {
    "IESCO_0004": {
     "unresolved": [],
     "failed_rules": []
    },
    "KESC_0004": {
-    "unresolved": [],
+    "unresolved": [
+     "payable_after_due_date",
+     "usage_history"
+    ],
     "failed_rules": []
    },
    "KESC_0008": {
-    "unresolved": [],
+    "unresolved": [
+     "usage_history"
+    ],
     "failed_rules": []
    },
    "LESCO_0005": {
     "unresolved": [
-     "tariff"
+     "tariff",
+     "line_items",
+     "total_taxes",
+     "current_bill",
+     "arrears"
     ],
     "failed_rules": []
    },
@@ -118,15 +150,15 @@
   },
   "aggregate": {
    "bills": 5,
-   "field_accuracy": 1.0,
-   "fields_correct": 90,
+   "field_accuracy": 0.9889,
+   "fields_correct": 89,
    "fields_total": 90,
    "line_item_precision": 1.0,
    "line_item_recall": 1.0,
-   "missing": 0,
+   "missing": 1,
    "hallucinated": 0,
-   "history_correct": "62/62",
-   "wall_seconds": 4.0
+   "history_correct": "61/62",
+   "wall_seconds": 5.1
   },
   "errors": {},
   "notes": {
@@ -143,7 +175,9 @@
     "failed_rules": []
    },
    "LESCO_0005": {
-    "unresolved": [],
+    "unresolved": [
+     "total_taxes"
+    ],
     "failed_rules": []
    },
    "LESCO_0006": {

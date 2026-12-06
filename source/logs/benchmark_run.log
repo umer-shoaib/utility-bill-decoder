@@ -1,4 +1,10 @@
-E02 primary only: {"bills": 5, "field_accuracy": 1.0, "fields_correct": 90, "fields_total": 90, "line_item_precision": 1.0, "line_item_recall": 1.0, "missing": 0, "hallucinated": 0, "history_correct": "62/62", "wall_seconds": 3.7}
-E04 primary+secondary: {"bills": 5, "field_accuracy": 1.0, "fields_correct": 90, "fields_total": 90, "line_item_precision": 1.0, "line_item_recall": 1.0, "missing": 0, "hallucinated": 0, "history_correct": "62/62", "wall_seconds": 4.7}
-E05 primary+secondary+OCR: {"bills": 5, "field_accuracy": 1.0, "fields_correct": 90, "fields_total": 90, "line_item_precision": 1.0, "line_item_recall": 1.0, "missing": 0, "hallucinated": 0, "history_correct": "62/62", "wall_seconds": 3.3}
-E09 complete pipeline: {"bills": 5, "field_accuracy": 1.0, "fields_correct": 90, "fields_total": 90, "line_item_precision": 1.0, "line_item_recall": 1.0, "missing": 0, "hallucinated": 0, "history_correct": "62/62", "wall_seconds": 16.6}
+E02 primary only: {"bills": 5, "field_accuracy": 0.9778, "fields_correct": 88, "fields_total": 90, "line_item_precision": 1.0, "line_item_recall": 1.0, "missing": 1, "hallucinated": 0, "history_correct": "32/62", "wall_seconds": 4.0}
+    LESCO_0005: tariff: pred='A-1fb(03)T' gold='A-1b(03)T'
+E04 primary+secondary: {"bills": 5, "field_accuracy": 0.9778, "fields_correct": 88, "fields_total": 90, "line_item_precision": 0.9091, "line_item_recall": 1.0, "missing": 0, "hallucinated": 0, "history_correct": "61/62", "wall_seconds": 113.8}
+    LESCO_0005: tariff: pred='A-1fb(03)T' gold='A-1b(03)T'
+    LESCO_0005: charges: pred=[('other', Decimal('3358.23')), ('subsidy', Decimal('-75496'))] gold=[]
+E05 primary+secondary+OCR: {"bills": 5, "field_accuracy": 0.9778, "fields_correct": 88, "fields_total": 90, "line_item_precision": 0.9091, "line_item_recall": 1.0, "missing": 0, "hallucinated": 0, "history_correct": "60/62", "wall_seconds": 3.5}
+    LESCO_0005: tariff: pred='A-1fb(03)T' gold='A-1b(03)T'
+    LESCO_0005: charges: pred=[('other', Decimal('3358.23')), ('subsidy', Decimal('-75496'))] gold=[]
+E09 complete pipeline: {"bills": 5, "field_accuracy": 0.9778, "fields_correct": 88, "fields_total": 90, "line_item_precision": 0.9091, "line_item_recall": 1.0, "missing": 1, "hallucinated": 0, "history_correct": "43/62", "wall_seconds": 297.4}
+    LESCO_0005: charges: pred=[('other', Decimal('3358.23')), ('subsidy', Decimal('-75496'))] gold=[]

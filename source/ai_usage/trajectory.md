@@ -81,3 +81,15 @@ during the session, in order. Exact user prompts are in `coding_prompts.md`; eve
     * the targeted crop re-check may not override a value if that makes the bill's arithmetic less consistent.
     Final: training benchmark 90/90 fields, 62/62 history in every configuration (E09: 0 unresolved); test run 10/10
     bills with all consistency rules passing, 1 field flagged uncertain, 120/120 answers.
+
+## 2026-12-06 — OpenAI only, rename, repo
+21. User decision: stop using Gemini. All roles moved to OpenAI allowed models (primary gpt-5-mini, second reader
+    gpt-4.1-mini, tie-breaker gpt-5-mini on an enhanced image copy so it is a different input, verifier/answers
+    gpt-5-mini); Gemini adapter, key and dependency removed; System-status panel now lists each AI role and its job.
+22. Benchmark exposed a merge bug: gpt-5-mini often returns an empty history for LESCO/IESCO tables, and the
+    "month seen by only one of three readers" rule then discarded gpt-4.1-mini's correct table (E09 history 43/62).
+    Fixes (generic, tested): only readers that returned a table vote; empty charge lists are not out-voted by OCR
+    credit; unlabelled misaligned amounts are not charge lines. E09: 89/90 fields, 61/62 history months.
+23. App renamed "Tariff Tutor". Repository prepared for public GitHub submission: bill images, OCR text cache and
+    screenshots are not published (privacy); model-response cache (OpenAI only) is committed so CSVs reproduce
+    byte-identically without API keys (verified).

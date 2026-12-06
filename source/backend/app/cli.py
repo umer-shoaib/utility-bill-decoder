@@ -122,21 +122,12 @@ def models():
         try:
             from openai import OpenAI
             ids = sorted(m.id for m in OpenAI(api_key=s.openai_api_key).models.list())
-            typer.echo(f"OpenAI: {len(ids)} models; primary '{s.primary_model}' available: {s.primary_model in ids}")
+            for m in sorted({s.primary_model, s.secondary_model, s.tiebreak_model, s.verifier_model, s.reasoning_model}):
+                typer.echo(f"OpenAI: '{m}' available: {m in ids}")
         except Exception as e:  # noqa: BLE001
             typer.echo(f"OpenAI error: {str(e)[:200]}")
     else:
         typer.echo("OpenAI: OPENAI_API_KEY missing")
-    if s.gemini_api_key:
-        try:
-            from google import genai
-            ids = [m.name.split("/")[-1] for m in genai.Client(api_key=s.gemini_api_key).models.list()]
-            for m in (s.secondary_model, s.tiebreak_model):
-                typer.echo(f"Gemini: '{m}' listed: {m in ids}")
-        except Exception as e:  # noqa: BLE001
-            typer.echo(f"Gemini error: {str(e)[:200]}")
-    else:
-        typer.echo("Gemini: GEMINI_API_KEY missing")
 
 
 if __name__ == "__main__":

@@ -1,7 +1,7 @@
 """Benchmark runner on the TRAINING bills only (labels never feed inference).
 
 Experiments (subset of the master plan that is meaningful with our providers):
-  E01 secondary (Gemini Flash) only, single full-image call
+  E01 secondary (gpt-4.1-mini) only, single full-image call
   E02 primary (OpenAI) only, single full-image call
   E04 primary + secondary consensus (no OCR)
   E05 primary + secondary + OCR evidence consensus

@@ -18,18 +18,17 @@ class Settings(BaseSettings):
 
     # --- model providers -------------------------------------------------
     openai_api_key: str | None = None
-    gemini_api_key: str | None = None
-    # Only models from the challenge's allowed list may be called (enforced in app/llm/client.py).
-    primary_provider: str = "gemini"
-    primary_model: str = "gemini-3.5-flash-lite"
-    # used only if a reader fails permanently (e.g. free-tier daily quota): "provider:model", empty = none
-    primary_fallback: str = "openai:gpt-5-mini"
+    # Only OpenAI models from the challenge's allowed list are used (enforced in app/llm/client.py).
+    primary_provider: str = "openai"
+    primary_model: str = "gpt-5-mini"
+    # used only if a reader fails permanently (e.g. model unavailable): "provider:model", empty = none
+    primary_fallback: str = "openai:gpt-4.1-mini"
     secondary_provider: str = "openai"
-    secondary_model: str = "gpt-5-mini"
-    secondary_fallback: str = "openai:gpt-4.1-mini"
-    # third independent reader, only called when primary/secondary disagree
-    tiebreak_provider: str = "gemini"
-    tiebreak_model: str = "gemini-3.1-flash-lite"
+    secondary_model: str = "gpt-4.1-mini"
+    secondary_fallback: str = ""
+    # third reader, only called when primary/secondary disagree; it reads an ENHANCED copy of the image
+    tiebreak_provider: str = "openai"
+    tiebreak_model: str = "gpt-5-mini"
     tiebreak_fallback: str = "openai:gpt-4.1-mini"
     # targeted crop re-check of still-disputed fields
     verifier_provider: str = "openai"
@@ -38,8 +37,7 @@ class Settings(BaseSettings):
     reasoning_provider: str = "openai"
     reasoning_model: str = "gpt-5-mini"
     # comma-separated allow-list; any other model ID is refused before a request is made
-    allowed_models: str = ("gemini-3.5-flash,gemini-3.5-flash-lite,gemini-3.1-flash,gemini-3.1-flash-lite,"
-                           "gpt-4.1-mini,gpt-5-mini,claude-haiku-4-5")
+    allowed_models: str = "gpt-4.1-mini,gpt-5-mini"
     # set to false to disable the independent secondary extractor
     enable_secondary: bool = True
     enable_ocr: bool = True
@@ -64,7 +62,7 @@ class Settings(BaseSettings):
     cors_origins: str = "http://localhost:3000,http://127.0.0.1:3000"
 
     def key_for(self, provider: str) -> str | None:
-        return {"openai": self.openai_api_key, "gemini": self.gemini_api_key}.get(provider)
+        return {"openai": self.openai_api_key}.get(provider)
 
     @property
     def cors_list(self) -> list[str]:

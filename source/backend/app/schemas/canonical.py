@@ -3,8 +3,7 @@
 The vision models return *printed text* for every value plus the section it came from. This is
 richer than Level 1 (meter registers, all line items with section, late-payment tiers, FPA details,
 usage and payment history, net-metering evidence) and feeds both the Level 1 mapper and the
-Level 2 reasoning tools. The JSON Schema below is strict-mode compatible (OpenAI) and accepted by
-Gemini `response_json_schema`.
+Level 2 reasoning tools. The JSON Schema below is strict-mode compatible (OpenAI structured outputs).
 """
 from __future__ import annotations
 

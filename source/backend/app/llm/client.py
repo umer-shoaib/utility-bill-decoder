@@ -1,4 +1,4 @@
-"""Provider-agnostic LLM adapter (OpenAI Responses API + Google Gemini via google-genai).
+"""LLM adapter (OpenAI Responses API; only allowed models).
 
 * Structured JSON output (strict JSON schema) for extraction and reasoning.
 * Exponential backoff with jitter for transient errors (429 rate, 5xx, timeouts).
@@ -115,29 +115,6 @@ def _call_openai(model: str, prompt: str, images: list[ImageInput], schema: dict
     return r.output_text, usage
 
 
-def _call_gemini(model: str, prompt: str, images: list[ImageInput], schema: dict | None,
-                 system: str | None) -> tuple[str, dict]:
-    from google import genai
-    from google.genai import types
-
-    s = get_settings()
-    client = genai.Client(api_key=s.gemini_api_key,
-                          http_options=types.HttpOptions(timeout=int(s.api_timeout_seconds * 1000)))
-    parts: list[Any] = [types.Part.from_bytes(data=im.data, mime_type=im.mime) for im in images]
-    parts.append(prompt)
-    cfg: dict[str, Any] = {"temperature": 0}
-    if system:
-        cfg["system_instruction"] = system
-    if schema is not None:
-        cfg["response_mime_type"] = "application/json"
-        cfg["response_json_schema"] = schema
-    r = client.models.generate_content(model=model, contents=parts, config=types.GenerateContentConfig(**cfg))
-    um = getattr(r, "usage_metadata", None)
-    usage = {"input_tokens": getattr(um, "prompt_token_count", None),
-             "output_tokens": getattr(um, "candidates_token_count", None)} if um else {}
-    return r.text or "", usage
-
-
 def generate(
     *,
     provider: str,
@@ -184,8 +161,6 @@ def generate(
             with _sem(provider), Timer() as t:
                 if provider == "openai":
                     text, usage = _call_openai(model, prompt, images, schema, schema_name, system, reasoning)
-                elif provider == "gemini":
-                    text, usage = _call_gemini(model, prompt, images, schema, system)
                 else:
                     raise LLMError(f"Unknown provider {provider}", True, provider, model)
             data: Any = None

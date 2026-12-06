@@ -10,7 +10,7 @@ from app.api.routes import router
 from app.config import get_settings
 from app.tracing.logger import trace
 
-app = FastAPI(title="WattWise AI — Utility Bill Decoder", version="1.0.0",
+app = FastAPI(title="Tariff Tutor — Utility Bill Decoder", version="1.0.0",
               description="Extracts K-Electric / LESCO / IESCO bill details and answers questions about them.")
 app.add_middleware(CORSMiddleware, allow_origins=get_settings().cors_list, allow_methods=["GET", "POST"],
                    allow_headers=["*"])

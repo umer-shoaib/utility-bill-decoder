@@ -1,6 +1,5 @@
 # Tested on Windows 11 with Python 3.12.8. Full transitive lock: requirements.lock.txt
 openai==3.65.0
-google-genai==3.7.0
 python-dotenv==1.2.4
 pillow==13.0.0
 opencv-python-headless==5.1.0.95

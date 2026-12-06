@@ -77,3 +77,21 @@ multi-register bills), regenerated both CSVs and the benchmark, rewrote the READ
 > is each and everything completed for submission? what else i should do before that ... i am also thinking for
 > demo video can you give me instrction for what like what should i demo what should i say with the test
 > conversation and what tool should i use
+
+### Prompts 11-18 (2026-12-06)
+> just to confirm i will submit via public github link with submission file as well, also add the demo folder in the git
+> *(pasted the submission-site sharing rules)*
+
+> run the project
+
+> we are not using the geminai now so remove the gemining, also add a bit small detail in System status like we are using this for that
+
+> give me short and simple notes that i can for recording the demo
+
+> give me some other alternative name suggestion as other may also be using the claude to build this — WattWise AI
+
+> lets go with Tariff Tutor
+
+> whats this folder, it was not earlier, and should this be in git? @utility-bill-decoder\source\cache
+
+> ok push the changes to github

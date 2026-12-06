@@ -112,7 +112,8 @@ export type AskResponse = {
 
 export type Health = {
   status: string;
-  keys: { openai: boolean; gemini: boolean };
+  keys: { openai: boolean };
+  roles: { name: string; model: string; purpose: string }[];
   models: Record<string, string | null>;
   ocr_available: boolean;
   warnings: string[];

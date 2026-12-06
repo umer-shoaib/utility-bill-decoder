@@ -1,4 +1,4 @@
-# WattWise AI — Utility Bill Decoder (10P App Challenge 001)
+# Tariff Tutor — Utility Bill Decoder (10P App Challenge 001)
 
 Reads K-Electric (KE), LESCO and IESCO electricity bills (scans, screenshots, photos), extracts the
 non-identifying billing details (Level 1), answers customer questions grounded only in the bill
@@ -34,7 +34,7 @@ published in the public repository: copy the official images into `data/test/bil
 # backend
 python -m venv .venv
 .\.venv\Scripts\python -m pip install -r backend\requirements.txt
-copy .env.example .env        # then edit .env: set OPENAI_API_KEY and GEMINI_API_KEY
+copy .env.example .env        # then edit .env: set OPENAI_API_KEY
 
 # frontend
 cd frontend
@@ -101,24 +101,25 @@ quota/rate limits, backend not running, extraction failure (with Retry).
 
 ## 5. AI usage (disclosure — matches the code)
 
-**Models called by the solution** — all from the challenge's allowed list. The allow-list is enforced in
-code (`ALLOWED_MODELS` in `app/config.py`, checked in `app/llm/client.py` before any request; a test fails if
-a configured model is not allowed).
+**Models called by the solution** — OpenAI only, both on the challenge's allowed list. The allow-list is enforced
+in code (`ALLOWED_MODELS` in `app/config.py`, checked in `app/llm/client.py` before any request; a test fails if a
+configured model is not allowed).
 
-| Role | Provider / API | Model ID | Where |
-|---|---|---|---|
-| Primary bill reader (vision → strict JSON) | Google AI Studio Gemini API | `gemini-3.5-flash-lite` | `app/extraction/full_image.py` |
-| Independent second reader | OpenAI API | `gpt-5-mini` | same |
-| Tie-breaker reader (only when readers disagree) | Google AI Studio Gemini API | `gemini-3.1-flash-lite` | `app/workflows/extraction_graph.py` |
-| Fallback reader (only if a reader fails permanently, e.g. free-tier daily quota) | OpenAI API | `gpt-4.1-mini` (primary falls back to `gpt-5-mini`) | same |
-| Targeted crop re-check of still-disputed fields | OpenAI API | `gpt-5-mini` | `app/verification/resolver.py` |
-| Level 2 answer wording, chat intent routing, general chat | OpenAI API | `gpt-5-mini` | `app/reasoning/*` |
+| Role | Provider / API | Model ID | What it does | Where |
+|---|---|---|---|---|
+| Bill reader (primary) | OpenAI API | `gpt-5-mini` | reads the whole bill image → strict JSON of every printed value | `app/extraction/full_image.py` |
+| Second reader | OpenAI API | `gpt-4.1-mini` | independent second read so every field can be cross-checked | same |
+| Tie-breaker (only on disagreement) | OpenAI API | `gpt-5-mini` | re-reads an *enhanced* copy of the image (different input from the first read) | `app/workflows/extraction_graph.py` |
+| Zoom check (only if still disputed) | OpenAI API | `gpt-5-mini` | re-reads a zoomed crop located from OCR label anchors | `app/verification/resolver.py` |
+| Answers & chat | OpenAI API | `gpt-5-mini` | words Level 2 answers (numbers computed by code and verified), routes chat questions | `app/reasoning/*` |
+| Fallback (only if a reader fails permanently) | OpenAI API | `gpt-4.1-mini` | replaces an unavailable primary/tie-breaker | `app/workflows/extraction_graph.py` |
 
 | Category | Used |
 |---|---|
-| LLM APIs | OpenAI API, Google AI Studio Gemini API (models above) |
+| LLM APIs | OpenAI API only (models above) |
 | Local OCR | PaddleOCR 3.8.0 (PP-OCRv5 mobile, CPU, runs locally) |
 | Orchestration / frameworks | LangGraph (local), FastAPI, Next.js |
+| Other LLM providers (Gemini, Anthropic, …) | none |
 | Ready-made invoice/receipt extraction services (Azure prebuilt-invoice, Textract AnalyzeExpense, Mindee, LlamaParse …) | none |
 | Web search, external tariff data, RAG, vector DB | none |
 | Hosted tracing / monitoring services | none (local JSONL traces) |
@@ -127,9 +128,9 @@ a configured model is not allowed).
 **AI coding assistant used to write the code:** Claude Code (VS Code extension), model Claude Opus 5.5.
 Other coding assistants: none.
 
-During development, before the allowed-model list was published on the submission site, other models were
-screened (see `reports/model_screening.md`); the final code calls only the models listed above, and the
-submitted CSVs were regenerated with them.
+During development other models (including Google Gemini via Google AI Studio) were used and screened (see
+`reports/model_screening.md`, `reports/model_screening_allowed.txt`, `ai_usage/trajectory.md`); the final code
+calls only the two OpenAI models listed above, and the submitted CSVs were regenerated with them.
 
 **LLM trajectory and prompts** (required by the guide):
 * Coding-agent prompts: `ai_usage/coding_prompts.md` (verbatim user prompts, secrets redacted) and the
@@ -148,12 +149,12 @@ submitted CSVs were regenerated with them.
 
 ```
 image ─► validate + SHA256 + quality metrics (blur, contrast, skew) ─► conservative variants (deskew / CLAHE+sharpen, original kept)
-      ─► LangGraph:  ┌─ primary reader  (Gemini Flash-Lite, full image, strict JSON schema)
-                     ├─ second reader   (GPT-5 mini, independent, no shared answers)
+      ─► LangGraph:  ┌─ primary reader  (gpt-5-mini, full image, strict JSON schema)
+                     ├─ second reader   (gpt-4.1-mini, independent, no shared answers)
                      └─ local OCR       (PaddleOCR, text + boxes)
       ─► consensus: per field, group candidate values; score = votes + OCR support of the printed value
                     + arithmetic rule balance; history/payment tables merged per month/cell
-      ─► disagreements? → tie-breaker reader (3rd model, enhanced variant) → consensus again
+      ─► disagreements? → tie-breaker reader (gpt-5-mini on an enhanced image copy) → consensus again
       ─► still disputed? → targeted crop re-check (crop located from OCR label anchors) → accept only if it
                     matches a candidate, OCR, or is read with high confidence; otherwise flagged "uncertain"
       ─► canonical bill (printed text + section for every line, registers, late tiers, FPA, history, payments)
@@ -165,7 +166,7 @@ image ─► validate + SHA256 + quality metrics (blur, contrast, skew) ─► c
 
 Backend layout (`backend/app`): `preprocessing/` (quality, enhancement, cropping with coordinate
 mapping), `classification/` (provider/layout/net-metering from printed evidence; profiles in
-`configs/profiles/profiles.yaml`), `ocr/`, `llm/client.py` (OpenAI + Gemini adapter: strict JSON schema,
+`configs/profiles/profiles.yaml`), `ocr/`, `llm/client.py` (OpenAI adapter: strict JSON schema,
 retries with exponential backoff + jitter for 429/5xx, fail-fast on auth/404/daily quota, content-addressed
 cache, JSONL tracing), `extraction/` (prompt runner, printed-text parsers, Level 1 mapper), `verification/`
 (rules, consensus, targeted resolver), `workflows/extraction_graph.py` (LangGraph), `reasoning/` (facts,
@@ -180,7 +181,7 @@ in-process job manager), `benchmarks/`, `cli.py`, `batch.py`, `service.py`.
    printed (with its section). Deterministic Python then applies the guide's rules (CR → negative,
    strip commas/currency, keep printed precision with `Decimal`, dates to ISO, subsidies negative,
    highest late payable). This removes a whole class of sign/format errors and makes the rules testable.
-2. **Independent cross-provider readers + local OCR evidence.** Agreement between two models is not
+2. **Independent readers (two different models) + local OCR evidence.** Agreement between two models is not
    treated as proof; each decision records votes, whether the exact printed number exists in local OCR
    text, and whether arithmetic rules hold. Printed values are never changed to make totals add up.
 3. **Bounded verification loop.** At most one tie-breaker round and one targeted-crop round
@@ -215,26 +216,28 @@ in-process job manager), `benchmarks/`, `cli.py`, `batch.py`, `service.py`.
 
 ## 8. Results (measured, not official scoring)
 
-All numbers below were produced with the final configuration (allowed models only). Details: `reports/benchmark.md`.
+All numbers below were produced with the final configuration (OpenAI `gpt-5-mini` + `gpt-4.1-mini`, local OCR).
+Details: `reports/benchmark.md`.
 
 **Training bills (5 bills, 90 Level 1 fields, 62 history months; labels hand-made, evaluation only):**
 
-| Experiment | Level 1 fields | Line items P/R | History months | Unresolved disputes |
-|---|---|---|---|---|
-| E02 primary only (`gemini-3.5-flash-lite`) | 90/90 | 1.00/1.00 | 62/62 | n/a |
-| E04 primary + secondary (`gpt-5-mini`) | 90/90 | 1.00/1.00 | 62/62 | 2 |
-| E05 + local OCR evidence | 90/90 | 1.00/1.00 | 62/62 | 2 |
-| **E09 complete pipeline** | **90/90** | **1.00/1.00** | **62/62** | **0** |
+| Experiment | Level 1 fields | Line items P/R | History months |
+|---|---|---|---|
+| E02 primary only (`gpt-5-mini`) | 88/90 | 1.00/1.00 | 32/62 |
+| E04 + second reader (`gpt-4.1-mini`) | 88/90 | 0.95/1.00 | 61/62 |
+| E05 + local OCR evidence | 88/90 | 0.95/1.00 | 60/62 |
+| **E09 complete pipeline** | **89/90** | **1.00/1.00** | **61/62** |
 
-Single-call screening of the allowed models (`reports/model_screening_allowed.txt`): gemini-3.5-flash-lite 88/90
-fields & 62/62 history, gemini-3.1-flash-lite 88/90 & 62/62, gpt-5-mini 88/90 & 53/62, gpt-4.1-mini 84/90 & 53/62.
-No single model is perfect; the consensus + verification pipeline reaches 90/90 and 62/62.
+The two models are strong in different places: `gpt-5-mini` reads K-Electric bar-chart histories perfectly but
+often returns no history for LESCO/IESCO tables, where `gpt-4.1-mini` is accurate. The consensus pipeline combines
+them (history 32/62 → 61/62). Remaining miss: KESC_0004 `payable_after_due_date` (printed "Rs.0", two readers
+returned blank → null). Earlier development with Gemini Flash-Lite models reached 90/90 and 62/62 (see
+`reports/model_screening_allowed.txt`); Gemini is no longer used.
 
 **Test bills (final run, `logs/batch_final.log`):** 10/10 bills extracted; every consistency rule passes on all 10;
-120/120 Level 2 rows answered (118 with LLM wording accepted by numeric verification, 2 using the deterministic
-code-written answer after the wording failed verification). One field is flagged uncertain (IESCO_0002
-`total_taxes`: two readers copied the current-bill amount into Taxes; the arithmetic-consistent reading 8516 was
-kept — see the Verification tab).
+all 10 have their full usage history; 120/120 Level 2 answers with LLM wording accepted by numeric verification.
+One field flagged uncertain (IESCO_0002 `total_taxes`: readers disagreed; the kept value 8516 is the one where
+charges 29807 + taxes 8516 = current bill 38323).
 
 Lessons that became generic rules (all covered by tests): models can share a copying error (two readers agreeing
 is not proof), OCR only proves a number is printed somewhere (not which field it belongs to), and a re-check by
@@ -249,7 +252,7 @@ images for evaluation only; they are never read by the inference pipeline. Test 
 labelled or tuned on. Scoring methodology is ours (exact field match; line items as multisets).
 
 **Reproducibility:** the repository includes the pipeline's own model-response cache (`cache/llm`, JSON, allowed
-models only; content-addressed by image hash + model + prompt), so with the official images in `data/test/bills`
+OpenAI `gpt-5-mini`/`gpt-4.1-mini` responses only; content-addressed by image hash + model + prompt), so with the official images in `data/test/bills`
 the batch command reproduces the submitted CSVs without API keys (verified: byte-identical output). Local OCR
 re-runs on first use (~1–2 min per bill; its text cache is not published because it contains full bill text). Add `--fresh` to recompute
 everything with your own keys (model outputs may then differ slightly).
@@ -273,10 +276,9 @@ fail-fast/cache invalidation, image validation and crop coordinate mapping, and 
 * Accuracy was measured on only 5 labelled training bills; test-set accuracy is unknown.
 * Several fields depend on interpretation choices the guide leaves open (see Level 1 conventions).
 * Bar-chart history (KE) is read by the vision models; OCR can only confirm the printed bar labels.
-* Gemini free tier has daily request quotas; when a Gemini reader is exhausted the pipeline falls back to an
-  OpenAI model (less provider independence when used — recorded per run).
 * PaddleOCR on CPU takes ~1–2 minutes per bill (serialised), so a fresh batch of 10 bills takes
   roughly 15–25 minutes; cached re-runs take seconds.
-* Free-tier Gemini quotas can run out; readers then fall back to OpenAI `gpt-5-mini` / `gpt-4.1-mini` (allowed models).
+* Both readers are OpenAI models, so their errors are less independent than with two providers; local OCR and the
+  arithmetic rules are the independent checks.
 * Urdu text is translated by the vision models only; OCR is English/numeric.
 * Local deployment only (images are still sent to remote model APIs).

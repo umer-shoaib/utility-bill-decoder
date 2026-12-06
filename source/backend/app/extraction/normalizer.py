@@ -62,7 +62,7 @@ def classify_tax(label: str, suggested: str | None = None) -> str:
 
 def is_line_item(li: dict) -> bool:
     label = (li.get("label") or "").strip()
-    if li.get("is_subtotal"):
+    if not label or li.get("is_subtotal"):  # an unlabelled amount cannot be classified (misaligned row)
         return False
     if _SUBSIDY.search(label):  # 'Subsidies' is a real line even on summary layouts
         return True

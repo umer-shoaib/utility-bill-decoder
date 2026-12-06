@@ -165,8 +165,11 @@ def route_after_consensus(state: ExtractionState) -> str:
 
 def tiebreak(state: ExtractionState) -> dict:
     s = get_settings()
-    variant = "enhanced" if "enhanced" in state["variants"] else ("deskewed" if "deskewed" in state["variants"]
-                                                                  else "original")
+    if "enhanced" not in state["variants"]:  # always give the third reader a different input than the first
+        from app.preprocessing.enhancement import clahe, sharpen, upscale
+        base = state["variants"].get("deskewed", state["image"].pil)
+        state["variants"]["enhanced"] = sharpen(clahe(upscale(base)))
+    variant = "enhanced"
     out = _extract(state, "tiebreak", s.tiebreak_provider, s.tiebreak_model, variant, fallback=s.tiebreak_fallback)
     out.update({"tiebreak_done": True, "round": state.get("round", 0) + 1})
     return out

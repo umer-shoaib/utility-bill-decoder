@@ -83,16 +83,30 @@ def health():
     except Exception:  # noqa: BLE001
         ocr_ok = False
     return {"status": "ok",
-            "keys": {"openai": bool(s.openai_api_key), "gemini": bool(s.gemini_api_key)},
-            "models": {"primary": f"{s.primary_provider}:{s.primary_model}",
-                       "secondary": f"{s.secondary_provider}:{s.secondary_model}" if s.enable_secondary else None,
-                       "tiebreak": f"{s.tiebreak_provider}:{s.tiebreak_model}",
-                       "verifier": f"{s.verifier_provider}:{s.verifier_model}",
-                       "reasoning": f"{s.reasoning_provider}:{s.reasoning_model}"},
+            "keys": {"openai": bool(s.openai_api_key)},
+            "models": {"primary": s.primary_model,
+                       "secondary": s.secondary_model if s.enable_secondary else None,
+                       "tiebreak": s.tiebreak_model,
+                       "verifier": s.verifier_model,
+                       "reasoning": s.reasoning_model},
+            "roles": [
+                {"name": "Bill reader", "model": s.primary_model,
+                 "purpose": "Reads the whole bill image and transcribes every printed value."},
+                {"name": "Second reader", "model": s.secondary_model if s.enable_secondary else "off",
+                 "purpose": "Reads the bill again independently so each value can be cross-checked."},
+                {"name": "Tie-breaker", "model": s.tiebreak_model,
+                 "purpose": "Only when the readers disagree: re-reads an enhanced copy of the image."},
+                {"name": "Zoom check", "model": s.verifier_model,
+                 "purpose": "Re-reads a zoomed crop of any field that is still disputed."},
+                {"name": "Answers & chat", "model": s.reasoning_model,
+                 "purpose": "Words the answers; all numbers are computed by code and verified."},
+                {"name": "Local OCR", "model": "PaddleOCR (on this PC)",
+                 "purpose": "Independently confirms that extracted numbers are printed on the bill."},
+            ],
             "ocr_available": ocr_ok and s.enable_ocr,
             "warnings": ([] if s.key_for(s.primary_provider) else [f"Missing API key for {s.primary_provider}"])
             + ([] if not s.enable_secondary or s.key_for(s.secondary_provider) else [f"Missing API key for {s.secondary_provider}"]),
-            "privacy_notice": "Bill images are sent to remote model APIs (OpenAI, Google Gemini) for extraction. "
+            "privacy_notice": "Bill images are sent to the OpenAI API for reading. "
                               "OCR runs locally."}
 
 
@@ -180,7 +194,7 @@ def _friendly(errors: list[dict]) -> str:
     msgs = [e.get("error", "") for e in errors]
     joined = " | ".join(msgs)
     if "Missing API key" in joined:
-        return "Missing API key: set OPENAI_API_KEY / GEMINI_API_KEY in source/.env and restart the backend."
+        return "Missing API key: set OPENAI_API_KEY in source/.env and restart the backend."
     if "authentication" in joined.lower():
         return "The AI provider rejected the API key. Check the key in source/.env."
     if "quota" in joined.lower() or "429" in joined:

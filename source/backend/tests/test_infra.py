@@ -78,7 +78,7 @@ def test_llm_retries_malformed_then_uses_cache(isolated_settings, monkeypatch):
 
 
 def test_rate_limit_backoff_then_success(isolated_settings, monkeypatch):
-    isolated_settings.gemini_api_key = "k"
+    isolated_settings.openai_api_key = "k"
 
     class E(Exception):
         code = 429
@@ -91,9 +91,9 @@ def test_rate_limit_backoff_then_success(isolated_settings, monkeypatch):
             raise v
         return v
 
-    monkeypatch.setattr(llm, "_call_gemini", fake)
+    monkeypatch.setattr(llm, "_call_openai", fake)
     monkeypatch.setattr(llm.time, "sleep", lambda s: None)
-    assert llm.generate(provider="gemini", model="g", prompt="x").text == "hello"
+    assert llm.generate(provider="openai", model="g", prompt="x").text == "hello"
 
 
 def test_auth_error_not_retried(isolated_settings, monkeypatch):
@@ -148,9 +148,9 @@ def test_daily_quota_is_permanent():
     class E(Exception):
         code = 429
 
-    err = llm._classify_error("gemini", "g", E("Quota exceeded ... Generate content requests per day limit exceeded on Free Tier"))
+    err = llm._classify_error("openai", "g", E("Quota exceeded ... Generate content requests per day limit exceeded on Free Tier"))
     assert err.permanent
-    err2 = llm._classify_error("gemini", "g", E("Resource exhausted, please retry in 3s"))
+    err2 = llm._classify_error("openai", "g", E("Resource exhausted, please retry in 3s"))
     assert not err2.permanent
 
 

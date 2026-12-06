@@ -112,17 +112,19 @@ export function Sidebar({ health, healthError, samples, selected, busy, onUpload
             <>
               <div className="flex flex-wrap gap-1">
                 <Badge variant={health.keys.openai ? "secondary" : "destructive"}>OpenAI key {health.keys.openai ? "✓" : "missing"}</Badge>
-                <Badge variant={health.keys.gemini ? "secondary" : "destructive"}>Gemini key {health.keys.gemini ? "✓" : "missing"}</Badge>
                 <Badge variant={health.ocr_available ? "secondary" : "outline"}>Local OCR {health.ocr_available ? "✓" : "off"}</Badge>
               </div>
-              <dl className="grid grid-cols-[auto_1fr] gap-x-2 gap-y-0.5 text-muted-foreground">
-                {Object.entries(health.models).map(([k, v]) => (
-                  <div key={k} className="contents">
-                    <dt className="capitalize">{k}</dt>
-                    <dd className="truncate font-mono text-[11px]" title={v ?? ""}>{v ?? "disabled"}</dd>
-                  </div>
+              <ul className="flex flex-col gap-1.5">
+                {health.roles.map((r) => (
+                  <li key={r.name} className="rounded-md border bg-muted/30 px-2 py-1.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-medium text-foreground">{r.name}</span>
+                      <span className="truncate font-mono text-[10px] text-muted-foreground" title={r.model}>{r.model}</span>
+                    </div>
+                    <p className="mt-0.5 leading-snug text-muted-foreground">{r.purpose}</p>
+                  </li>
                 ))}
-              </dl>
+              </ul>
               {health.warnings.map((w) => (
                 <p key={w} className="text-destructive">{w}</p>
               ))}

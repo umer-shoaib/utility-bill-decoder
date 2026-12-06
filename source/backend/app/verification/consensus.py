@@ -84,7 +84,7 @@ def _substitute(base_raw: dict, cand_raw: dict, f: str) -> dict:
 
 
 def decide_fields(cands: list[dict], ocr: OCRIndex | None) -> tuple[dict, list[dict], list[str]]:
-    """cands: [{'source': 'gemini:gemini-3.5-flash-lite', 'raw': {...}}, ...] (first = primary).
+    """cands: [{'source': 'openai:gpt-5-mini', 'raw': {...}}, ...] (first = primary).
     Returns (resolved_raw, decisions, unresolved_fields)."""
     base = copy.deepcopy(cands[0]["raw"])
     views = [level1_view(c["raw"]) for c in cands]
@@ -100,6 +100,8 @@ def decide_fields(cands: list[dict], ocr: OCRIndex | None) -> tuple[dict, list[d
             sv = level1_view(sub)
             rb = rule_balance(run_rules(sv, sub))
             ocr_s = _ocr_support(f, views[i0], ocr)
+            if f == "line_items" and any(_field_value(views[j[0]], f) == "[]|[]" for j in groups.values()):
+                ocr_s = 0.0  # an empty list can never earn OCR credit, so the comparison would be biased
             # OCR only proves a number is printed somewhere: no credit when this reading's value merely
             # duplicates a different total of the same reading (e.g. taxes read as the current bill amount)
             if f in NUMERIC and views[i0].get(f) is not None and any(
@@ -187,7 +189,8 @@ def _merge_history(cands: list[dict], ocr: OCRIndex | None) -> tuple[list[dict],
             if m:
                 per_month.setdefault(m, []).append((_norm(parse_amount(h.get("units"))), h, c["source"]))
     merged, disputed_months = [], []
-    n = len(cands)
+    # only readers that actually returned a history table get a vote (an empty answer is not a "no")
+    n = sum(1 for c in cands if c["raw"].get("usage_history"))
     for m in sorted(per_month):
         entries = per_month[m]
         if len(entries) * 2 < n and n > 1 and len(entries) == 1 and n >= 3:

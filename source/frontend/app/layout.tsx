@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "WattWise AI — Utility Bill Decoder",
+  title: "Tariff Tutor — Utility Bill Decoder",
   description: "Upload a K-Electric, LESCO or IESCO bill, see its details and ask questions about it.",
 };
 

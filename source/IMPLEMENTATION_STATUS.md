@@ -5,14 +5,14 @@ Last update: 2026-12-06 (final).
 
 ## Environment (actual, tested)
 - Windows 11, Python 3.12.8 (venv `source/.venv`), Node.js 22.17.1 / npm 10.9.2
-- Allowed models only (enforced allow-list): primary `gemini-3.5-flash-lite`, secondary `gpt-5-mini`,
-  tie-breaker `gemini-3.1-flash-lite`, crop verifier + Level 2 wording `gpt-5-mini`, fallbacks `gpt-4.1-mini` / `gpt-5-mini`
+- OpenAI only, allowed models (enforced allow-list): primary `gpt-5-mini`, second reader `gpt-4.1-mini`,
+  tie-breaker `gpt-5-mini` (enhanced image), crop verifier + Level 2 wording `gpt-5-mini`, fallback `gpt-4.1-mini`
 - PaddleOCR 3.8.0 / PaddlePaddle 3.3.1 CPU, `enable_mkldnn=False`
 
 ## Deviations from the master prompt
 | # | Master prompt | Actual | Reason |
 |---|---|---|---|
-| D1 | Gemini Pro primary + Gemini Flash secondary; no OpenAI | Gemini Flash-Lite primary + tie-breaker, OpenAI gpt-5-mini secondary/verifier/reasoning | Submission site allows only listed models; no Gemini Pro usable on the free key |
+| D1 | Gemini Pro primary + Gemini Flash secondary; no OpenAI | OpenAI only: gpt-5-mini + gpt-4.1-mini | Submission site allows only listed models; user decided not to use Gemini |
 | D2 | OCR as a parallel extractor + custom parser | OCR used as independent evidence (number/text index) and crop anchors | Better value per hour |
 | D3 | SSE job events, React Flow, two-bill comparison, Urdu explanations | not implemented (optional P1/P2) | time |
 
@@ -36,8 +36,8 @@ Last update: 2026-12-06 (final).
 
 ## Test / run log
 - `python -m pytest -q` → 87 passed (latest).
-- `python -m app.cli batch …` (final, allowed models) → 10/10 bills, all rules pass, 1 field flagged uncertain, 120 answers, "Both CSV files written and validated." (`logs/batch_final.log`)
-- `python -m app.cli benchmark … E02,E04,E05,E09` → all 90/90 fields, 62/62 history months; E09 0 unresolved.
+- `python -m app.cli batch …` (final, allowed models) → 10/10 bills, all rules pass, full histories, 1 field flagged uncertain, 120/120 verified answers, "Both CSV files written and validated." (`logs/batch_final.log`)
+- `python -m app.cli benchmark … E02,E04,E05,E09` → E09 89/90 fields, 61/62 history months, 1 unresolved (OpenAI-only).
 - `pip install --dry-run -r backend/requirements.txt` in a fresh venv → resolves.
 - `npx tsc --noEmit`, `npm run lint` → clean.
 
