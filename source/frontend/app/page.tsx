@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { GraduationCap, Loader2, RefreshCw, Sparkles, TriangleAlert, Zap } from "lucide-react";
+import { BarChart3, FileSearch, GraduationCap, LayoutDashboard, Loader2, MessagesSquare, Receipt, RefreshCw, ScanText, ShieldCheck, Sparkles, TriangleAlert, Zap } from "lucide-react";
 import { BillImage } from "@/components/bill/BillImage";
 import { Charges } from "@/components/bill/Charges";
 import { Chat } from "@/components/bill/Chat";
@@ -113,17 +113,22 @@ export default function Home() {
 
   return (
     <div className="mx-auto flex w-full max-w-[1600px] flex-col gap-4 p-4">
-      <header className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
-          <div className="flex size-9 items-center justify-center rounded-xl bg-primary text-primary-foreground"><GraduationCap className="size-5" /></div>
+      <header className="glass relative z-20 sm:sticky sm:top-3 flex flex-wrap items-center justify-between gap-2 rounded-2xl px-4 py-2.5">
+        <div className="flex items-center gap-3">
+          <div className="bg-brand flex size-10 items-center justify-center rounded-xl text-white shadow-lg shadow-primary/30">
+            <GraduationCap className="size-5" aria-hidden />
+          </div>
           <div>
-            <h1 className="text-lg font-semibold leading-tight">Tariff Tutor</h1>
+            <h1 className="text-brand text-xl font-bold leading-tight">Tariff Tutor</h1>
             <p className="text-xs text-muted-foreground">Understand your K-Electric, LESCO or IESCO bill</p>
           </div>
         </div>
         <div className="flex items-center gap-2">
           <ThemeToggle />
-          <Button variant={tab === "export" ? "default" : "outline"} size="sm" onClick={() => setTab("export")}><Sparkles /> Generate CSVs</Button>
+          <Button size="sm" onClick={() => setTab("export")}
+            className={tab === "export" ? "bg-brand text-white shadow-md shadow-primary/30" : "bg-brand text-white opacity-90 shadow-md shadow-primary/20 transition-opacity duration-200 hover:opacity-100"}>
+            <Sparkles /> Generate CSVs
+          </Button>
         </div>
       </header>
 
@@ -132,7 +137,7 @@ export default function Home() {
 
         <main className="min-w-0 flex-1">
           {error && (
-            <div role="alert" className="mb-3 flex items-start gap-2 rounded-lg border border-destructive/40 bg-destructive/10 p-3 text-sm text-destructive">
+            <div role="alert" className="mb-3 flex items-start gap-2 rounded-2xl border border-destructive/40 bg-destructive/10 p-3 text-sm text-destructive backdrop-blur">
               <TriangleAlert className="mt-0.5 size-4 shrink-0" />
               <div className="flex-1">{error}</div>
               {billId && <Button size="xs" variant="outline" onClick={() => runProcess(billId)}>Retry</Button>}
@@ -145,20 +150,46 @@ export default function Home() {
               {billId && <Button variant="ghost" size="sm" className="self-start" onClick={() => setTab("overview")}>← Back to {billId}</Button>}
             </div>
           ) : !billId ? (
-            <div className="flex h-[60vh] flex-col items-center justify-center gap-2 rounded-xl border border-dashed bg-background text-center">
-              <Zap className="size-8 text-muted-foreground" />
-              <p className="font-medium">Upload a bill or pick one from the dataset</p>
-              <p className="max-w-md text-sm text-muted-foreground">The app reads the bill with two independent AI models, cross-checks every number against local OCR and arithmetic rules, then lets you ask questions about it.</p>
-            </div>
+            <section className="glass flex min-h-[60vh] flex-col items-center justify-center gap-5 rounded-3xl px-6 py-10 text-center">
+              <div className="bg-brand flex size-16 items-center justify-center rounded-2xl text-white shadow-xl shadow-primary/30">
+                <Zap className="size-8" aria-hidden />
+              </div>
+              <div className="flex flex-col gap-2">
+                <h2 className="text-3xl font-bold tracking-tight md:text-4xl">
+                  Your electricity bill, <span className="text-brand">explained</span>
+                </h2>
+                <p className="mx-auto max-w-xl text-muted-foreground">
+                  Upload a bill or pick one from the list. Two independent AI readers extract every number, local OCR and
+                  arithmetic rules cross-check them, and you can ask questions in plain English.
+                </p>
+              </div>
+              <ul className="grid w-full max-w-2xl grid-cols-1 gap-3 text-left sm:grid-cols-3">
+                {[
+                  { icon: FileSearch, title: "Two AI readers", text: "Every field read twice, independently", tone: "from-violet-500 to-indigo-500" },
+                  { icon: ShieldCheck, title: "Cross-checked", text: "OCR + arithmetic rules, never guessed", tone: "from-emerald-500 to-teal-500" },
+                  { icon: MessagesSquare, title: "Ask anything", text: "Answers grounded in your bill", tone: "from-amber-500 to-orange-500" },
+                ].map((f) => (
+                  <li key={f.title} className="rounded-2xl border border-border/60 bg-background/50 p-4">
+                    <div className={`mb-2 flex size-9 items-center justify-center rounded-xl bg-gradient-to-br ${f.tone} text-white`}>
+                      <f.icon className="size-4.5" aria-hidden />
+                    </div>
+                    <div className="font-heading font-semibold">{f.title}</div>
+                    <div className="text-sm text-muted-foreground">{f.text}</div>
+                  </li>
+                ))}
+              </ul>
+            </section>
           ) : (
             <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-              <div className="h-[50vh] xl:sticky xl:top-4 xl:h-[calc(100vh-6rem)]">
+              <div className="h-[50vh] xl:sticky xl:top-24 xl:h-[calc(100vh-7.5rem)]">
                 <BillImage src={api.imageUrl(billId)} alt={`Bill ${billId}`} />
               </div>
               <div className="min-w-0">
                 <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                  <div className="text-sm"><span className="text-muted-foreground">Bill</span> <b>{billId}</b>
-                    {bill?.duration_ms ? <span className="text-xs text-muted-foreground"> · processed in {(bill.duration_ms / 1000).toFixed(0)}s</span> : null}</div>
+                  <div className="flex items-baseline gap-2">
+                    <h2 className="text-2xl font-bold tracking-tight">{billId}</h2>
+                    {bill?.duration_ms ? <span className="text-xs text-muted-foreground">processed in {(bill.duration_ms / 1000).toFixed(0)}s</span> : null}
+                  </div>
                   <div className="flex gap-2">
                     {!busy && bill?.status !== "succeeded" && <Button size="sm" onClick={() => runProcess(billId)}>Extract details</Button>}
                     {!busy && ok && <Button size="sm" variant="outline" onClick={() => runProcess(billId, true)}><RefreshCw /> Re-extract (fresh)</Button>}
@@ -166,7 +197,7 @@ export default function Home() {
                 </div>
 
                 {busy && (
-                  <div className="mb-4 rounded-xl border bg-background p-4">
+                  <div className="glass mb-4 rounded-2xl p-4" role="status" aria-live="polite">
                     <div className="mb-2 flex items-center gap-2 text-sm"><Loader2 className="size-4 animate-spin" /> {STAGE_TEXT[job!.stage] ?? job!.stage}</div>
                     <Progress value={((stageIdx + 1) / STAGES.length) * 100} />
                     <p className="mt-2 text-xs text-muted-foreground">Typically 1–4 minutes: two AI readers plus local OCR run in parallel.</p>
@@ -175,12 +206,19 @@ export default function Home() {
 
                 {ok ? (
                   <Tabs value={tab} onValueChange={(v) => setTab(String(v))}>
-                    <TabsList className="flex-wrap">
-                      <TabsTrigger value="overview">Overview</TabsTrigger>
-                      <TabsTrigger value="charges">Charges</TabsTrigger>
-                      <TabsTrigger value="history">History</TabsTrigger>
-                      <TabsTrigger value="verification">Verification</TabsTrigger>
-                      <TabsTrigger value="ask">Ask AI</TabsTrigger>
+                    <TabsList className="glass h-auto! w-full flex-wrap gap-1 rounded-2xl p-1.5 sm:w-fit">
+                      {[
+                        { v: "overview", label: "Overview", icon: LayoutDashboard },
+                        { v: "charges", label: "Charges", icon: Receipt },
+                        { v: "history", label: "History", icon: BarChart3 },
+                        { v: "verification", label: "Verification", icon: ScanText },
+                        { v: "ask", label: "Ask AI", icon: MessagesSquare },
+                      ].map((t) => (
+                        <TabsTrigger key={t.v} value={t.v}
+                          className="min-h-9 rounded-xl px-3 duration-200 data-active:bg-brand! data-active:text-white! data-active:shadow-md data-active:shadow-primary/30 dark:data-active:border-transparent">
+                          <t.icon aria-hidden /> {t.label}
+                        </TabsTrigger>
+                      ))}
                     </TabsList>
                     <TabsContent value="overview" className="mt-3"><Overview bill={bill!} /></TabsContent>
                     <TabsContent value="charges" className="mt-3"><Charges bill={bill!} /></TabsContent>

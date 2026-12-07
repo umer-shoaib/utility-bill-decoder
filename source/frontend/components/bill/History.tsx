@@ -14,7 +14,7 @@ export function History({ data, forecast }: { data: Analytics | null; forecast: 
     <div className="flex flex-col gap-4">
       <Card className="py-4">
         <CardHeader className="px-4 pb-0">
-          <CardTitle className="text-sm">
+          <CardTitle className="text-sm font-semibold">
             Consumption history printed on the bill {data.net_metering && <span className="font-normal text-muted-foreground">(net units: import − export)</span>}
           </CardTitle>
         </CardHeader>
@@ -25,24 +25,36 @@ export function History({ data, forecast }: { data: Analytics | null; forecast: 
             <div className="h-64 w-full">
               <ResponsiveContainer>
                 <BarChart data={rows} margin={{ top: 10, right: 12, left: 0, bottom: 0 }}>
+                  <defs>
+                    <linearGradient id="barPast" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor="#8b5cf6" />
+                      <stop offset="100%" stopColor="#6366f1" stopOpacity={0.75} />
+                    </linearGradient>
+                    <linearGradient id="barCurrent" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor="#fbbf24" />
+                      <stop offset="100%" stopColor="#f97316" />
+                    </linearGradient>
+                  </defs>
                   <CartesianGrid strokeDasharray="3 3" vertical={false} className="stroke-border" />
                   <XAxis dataKey="label" tick={{ fontSize: 11 }} interval={0} angle={-35} textAnchor="end" height={50} />
                   <YAxis tick={{ fontSize: 11 }} width={48} />
                   {hasNeg && <ReferenceLine y={0} stroke="currentColor" />}
                   <Tooltip
+                    cursor={{ fill: "var(--primary)", fillOpacity: 0.08 }}
+                    contentStyle={{ background: "var(--popover)", color: "var(--popover-foreground)", border: "1px solid var(--border)", borderRadius: 12 }}
                     formatter={(v, _n, p) => [(p?.payload as { missing?: boolean })?.missing ? "not printed" : `${fmtNum(Number(v))} units`, "Units"]}
                     labelFormatter={(l, p) => `${l}${p?.[0]?.payload?.current ? " (current bill)" : ""}`}
                   />
-                  <Bar dataKey="value" radius={[3, 3, 0, 0]}>
+                  <Bar dataKey="value" radius={[6, 6, 0, 0]}>
                     {rows.map((r) => (
-                      <Cell key={r.month} fill={r.missing ? "#d4d4d8" : r.current ? "#d97706" : (r.units ?? 0) < 0 ? "#059669" : "#64748b"} />
+                      <Cell key={r.month} fill={r.missing ? "var(--muted)" : r.current ? "url(#barCurrent)" : (r.units ?? 0) < 0 ? "#10b981" : "url(#barPast)"} />
                     ))}
                   </Bar>
                 </BarChart>
               </ResponsiveContainer>
             </div>
           )}
-          <p className="px-2 text-xs text-muted-foreground">Orange bar = current bill month{hasNeg ? " · green = negative net units (more exported than imported)" : ""}.</p>
+          <p className="px-2 text-xs text-muted-foreground">Orange bar = current bill month, violet = earlier months{hasNeg ? " · green = negative net units (more exported than imported)" : ""}.</p>
         </CardContent>
       </Card>
 
@@ -50,7 +62,7 @@ export function History({ data, forecast }: { data: Analytics | null; forecast: 
         <Card className="gap-2 py-4">
           <CardContent className="flex flex-col gap-2 px-4 text-sm">
             {Object.entries(data.insights).map(([k, v]) => (<p key={k}>{v}</p>))}
-            {forecast && <p className="rounded-md bg-muted p-2"><b>Forecast (estimate):</b> {forecast}</p>}
+            {forecast && <p className="rounded-xl border border-primary/20 bg-primary/10 p-3"><b className="text-primary">Forecast (estimate):</b> {forecast}</p>}
           </CardContent>
         </Card>
       )}

@@ -80,7 +80,7 @@ export function Verification({ ev }: { ev: Evidence | null }) {
         <CardHeader className="px-4 pt-4 pb-0"><CardTitle className="text-sm">Reader comparison</CardTitle></CardHeader>
         <CardContent className="overflow-x-auto px-0">
           <Table>
-            <TableHeader><TableRow><TableHead className="pl-4">Field</TableHead>{ev.candidates.map((c) => <TableHead key={c.source}><Badge variant="outline">{c.role}</Badge> <span className="font-mono text-[11px]">{c.source}</span></TableHead>)}</TableRow></TableHeader>
+            <TableHeader><TableRow><TableHead className="pl-4">Field</TableHead>{ev.candidates.map((c, i) => <TableHead key={`${c.role}-${c.source}-${i}`}><Badge variant="outline">{c.role}</Badge> <span className="font-mono text-[11px]">{c.source}</span></TableHead>)}</TableRow></TableHeader>
             <TableBody>
               {fields.map((f) => {
                 const vals = ev.candidates.map((c) => show(c.level1[f]));

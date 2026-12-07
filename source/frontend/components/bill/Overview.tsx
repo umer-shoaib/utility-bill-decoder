@@ -7,19 +7,36 @@ import { Table, TableBody, TableCell, TableRow } from "@/components/ui/table";
 import { fmtDate, fmtMonth, fmtNum, fmtPKR } from "@/lib/api";
 import type { BillDetail } from "@/types/bill";
 
-function Stat({ icon: Icon, label, value, sub, tone }: { icon: React.ElementType; label: string; value: string; sub?: string; tone?: "credit" | "due" }) {
+const TONES = {
+  violet: "from-violet-500 to-indigo-600 shadow-indigo-500/30",
+  sky: "from-sky-500 to-cyan-600 shadow-sky-500/30",
+  emerald: "from-emerald-500 to-teal-600 shadow-emerald-500/30",
+  amber: "from-amber-400 to-orange-500 shadow-orange-500/30",
+  rose: "from-rose-500 to-pink-600 shadow-rose-500/30",
+} as const;
+
+function Stat({ icon: Icon, label, value, sub, tone, credit }: { icon: React.ElementType; label: string; value: string; sub?: string; tone: keyof typeof TONES; credit?: boolean }) {
   return (
-    <Card className="gap-1 py-3">
-      <CardContent className="px-4">
-        <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-          <Icon className="size-3.5" /> {label}
+    <Card className="gap-1 py-4 transition-transform duration-200 hover:-translate-y-0.5">
+      <CardContent className="flex flex-col gap-2 px-4">
+        <div className="flex items-center justify-between gap-2">
+          <div className="text-xs font-medium text-muted-foreground">{label}</div>
+          <div className={`flex size-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br text-white shadow-md ${TONES[tone]}`}>
+            <Icon className="size-4" aria-hidden />
+          </div>
         </div>
-        <div className={`mt-1 text-xl font-semibold tabular-nums ${tone === "credit" ? "text-emerald-700 dark:text-emerald-400" : ""}`}>{value}</div>
+        <div className={`font-heading text-xl font-bold whitespace-nowrap tabular-nums ${credit ? "text-emerald-700 dark:text-emerald-400" : ""}`}>{value}</div>
         {sub && <div className="text-xs text-muted-foreground">{sub}</div>}
       </CardContent>
     </Card>
   );
 }
+
+const PROVIDER_STYLE: Record<string, string> = {
+  KE: "bg-gradient-to-r from-sky-500 to-blue-600 text-white",
+  LESCO: "bg-gradient-to-r from-emerald-500 to-teal-600 text-white",
+  IESCO: "bg-gradient-to-r from-violet-500 to-fuchsia-600 text-white",
+};
 
 const FIELD_LABELS: [keyof NonNullable<BillDetail["level1"]>, string, "pkr" | "num" | "date" | "month" | "text"][] = [
   ["provider", "Provider", "text"], ["tariff", "Tariff", "text"], ["sanctioned_load_kw", "Sanctioned load (kW)", "num"],
@@ -49,27 +66,27 @@ export function Overview({ bill }: { bill: BillDetail }) {
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center gap-2">
-        {l1.provider && <Badge>{l1.provider}</Badge>}
+        {l1.provider && <Badge className={`border-0 ${PROVIDER_STYLE[l1.provider] ?? ""}`}>{l1.provider}</Badge>}
         {l1.tariff && <Badge variant="outline">Tariff {l1.tariff}</Badge>}
-        {c?.net_metering && <Badge className="bg-emerald-600 text-white">Net-metered (solar)</Badge>}
+        {c?.net_metering && <Badge className="border-0 bg-gradient-to-r from-amber-400 to-orange-500 text-amber-950">Net-metered (solar)</Badge>}
         {c?.time_of_use && <Badge variant="outline">Time-of-use registers</Badge>}
         {c?.protected && <Badge variant="outline">Protected</Badge>}
         {c?.commercial && <Badge variant="outline">Commercial</Badge>}
         {bill.details?.tariff_category && <Badge variant="secondary">{bill.details.tariff_category}</Badge>}
       </div>
 
-      <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
-        <Stat icon={Wallet} label={credit ? "Credit balance" : "Payable by due date"} value={fmtPKR(payable)} tone={credit ? "credit" : "due"}
+      <div className="grid grid-cols-2 gap-3 2xl:grid-cols-4">
+        <Stat icon={Wallet} label={credit ? "Credit balance" : "Payable by due date"} value={fmtPKR(payable)} tone={credit ? "emerald" : "violet"} credit={credit}
           sub={credit ? "Nothing to pay — balance in your favour" : l1.payable_after_due_date !== null ? `After due date: ${fmtPKR(l1.payable_after_due_date)}` : undefined} />
-        <Stat icon={Gauge} label="Units this month" value={l1.units_consumed !== null ? `${fmtNum(l1.units_consumed)} units` : "—"}
+        <Stat icon={Gauge} tone="sky" label="Units this month" value={l1.units_consumed !== null ? `${fmtNum(l1.units_consumed)} units` : "—"}
           sub={l1.units_consumed === null && (bill.details?.meter_registers?.length ?? 0) > 1 ? "Several registers, no single total" : undefined} />
-        <Stat icon={Receipt} label="This month's bill" value={fmtPKR(l1.current_bill)}
+        <Stat icon={Receipt} tone="rose" label="This month's bill" value={fmtPKR(l1.current_bill)}
           sub={subsidy ? `Includes subsidy ${fmtPKR(subsidy)}` : l1.arrears ? `Arrears ${fmtPKR(l1.arrears)}` : undefined} />
-        <Stat icon={CalendarClock} label="Due date" value={fmtDate(l1.due_date)} sub={l1.bill_month ? `Bill for ${fmtMonth(l1.bill_month)}` : undefined} />
+        <Stat icon={CalendarClock} tone="amber" label="Due date" value={fmtDate(l1.due_date)} sub={l1.bill_month ? `Bill for ${fmtMonth(l1.bill_month)}` : undefined} />
       </div>
 
       {(bill.unresolved?.length ?? 0) > 0 && (
-        <div className="flex items-start gap-2 rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900 dark:bg-amber-950 dark:text-amber-100">
+        <div className="flex items-start gap-2 rounded-2xl border border-amber-300 bg-amber-50/90 p-3 text-sm text-amber-900 backdrop-blur dark:border-amber-500/40 dark:bg-amber-950/60 dark:text-amber-100">
           <AlertTriangle className="mt-0.5 size-4 shrink-0" />
           <span>
             These fields were read differently by the independent readers and could not be fully confirmed: <b>{bill.unresolved!.join(", ")}</b>.
@@ -80,6 +97,7 @@ export function Overview({ bill }: { bill: BillDetail }) {
 
       <Card className="py-0">
         <CardContent className="px-0">
+          <div className="font-heading flex items-center gap-2 px-4 pt-3 text-sm font-semibold"><span className="bg-brand size-2 rounded-full" aria-hidden /> All extracted details</div>
           <Table>
             <TableBody>
               {FIELD_LABELS.map((k) => (
@@ -96,7 +114,7 @@ export function Overview({ bill }: { bill: BillDetail }) {
       {(bill.details?.meter_registers?.length ?? 0) > 0 && (
         <Card className="py-0">
           <CardContent className="px-0">
-            <div className="px-4 pt-3 text-sm font-medium">Meter readings as printed</div>
+            <div className="font-heading flex items-center gap-2 px-4 pt-3 text-sm font-semibold"><span className="size-2 rounded-full bg-sky-500" aria-hidden /> Meter readings as printed</div>
             <Table>
               <TableBody>
                 <TableRow className="text-xs text-muted-foreground">

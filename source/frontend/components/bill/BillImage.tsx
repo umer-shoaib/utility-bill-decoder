@@ -8,8 +8,8 @@ export function BillImage({ src, alt }: { src: string; alt: string }) {
   const [zoom, setZoom] = useState(1);
   const [failed, setFailed] = useState(false);
   return (
-    <div className="flex h-full flex-col overflow-hidden rounded-xl border bg-background">
-      <div className="flex items-center justify-between border-b px-3 py-1.5 text-xs text-muted-foreground">
+    <div className="glass flex h-full flex-col overflow-hidden rounded-2xl">
+      <div className="flex items-center justify-between border-b border-border/60 px-3 py-1.5 text-xs text-muted-foreground">
         <span>Original image (unchanged)</span>
         <div className="flex items-center gap-1">
           <Button variant="ghost" size="icon-xs" aria-label="Zoom out" onClick={() => setZoom((z) => Math.max(0.5, z - 0.25))}>
@@ -24,7 +24,7 @@ export function BillImage({ src, alt }: { src: string; alt: string }) {
           </a>
         </div>
       </div>
-      <div className="min-h-0 flex-1 overflow-auto bg-muted/40 p-2">
+      <div className="min-h-0 flex-1 overflow-auto bg-muted/30 p-2">
         {failed ? (
           <p className="p-6 text-center text-sm text-destructive">The image could not be loaded from the backend.</p>
         ) : (
@@ -34,7 +34,7 @@ export function BillImage({ src, alt }: { src: string; alt: string }) {
             alt={alt}
             onError={() => setFailed(true)}
             style={{ width: `${zoom * 100}%`, maxWidth: "none" }}
-            className="mx-auto block rounded shadow-sm"
+            className="mx-auto block rounded-lg shadow-md"
           />
         )}
       </div>

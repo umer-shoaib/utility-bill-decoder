@@ -54,22 +54,22 @@ export function Chat({ billId }: { billId: string }) {
       <div className="flex flex-wrap gap-1.5">
         {SUGGESTED.map((s, i) => (
           <button key={s} type="button" disabled={busy} onClick={() => ask(s)}
-            className="rounded-full border bg-background px-2.5 py-1 text-left text-xs hover:bg-muted disabled:opacity-50" title={s}>
-            {i < 12 ? `Q${i + 1}: ` : ""}{s.length > 60 ? s.slice(0, 58) + "…" : s}
+            className="glass rounded-full px-3 py-1.5 text-left text-xs transition-colors duration-200 hover:border-primary/50 hover:bg-primary/10 disabled:opacity-50" title={s}>
+            {i < 12 && <span className="mr-1 font-semibold text-primary">Q{i + 1}</span>}{s.length > 60 ? s.slice(0, 58) + "…" : s}
           </button>
         ))}
       </div>
 
       <div className="flex flex-col gap-3">
         {msgs.length === 0 && (
-          <p className="rounded-lg border border-dashed p-4 text-sm text-muted-foreground">
+          <p className="glass rounded-2xl p-4 text-sm text-muted-foreground">
             Ask anything about this bill, or pick a suggested question. Answers use only what is printed on the bill; calculations are done by code and estimates are labelled.
           </p>
         )}
         {msgs.map((m, i) => (
           <div key={i} className="flex flex-col gap-1.5">
-            <div className="self-end rounded-2xl rounded-br-sm bg-primary px-3 py-2 text-sm text-primary-foreground">{m.q}</div>
-            <div className="max-w-[95%] self-start rounded-2xl rounded-bl-sm border bg-background px-3 py-2 text-sm">
+            <div className="bg-brand max-w-[85%] self-end rounded-2xl rounded-br-sm px-3.5 py-2 text-sm text-white shadow-md shadow-primary/25">{m.q}</div>
+            <div className="glass max-w-[95%] self-start rounded-2xl rounded-bl-sm px-3.5 py-2.5 text-sm">
               {m.pending && <span className="flex items-center gap-2 text-muted-foreground"><Loader2 className="size-4 animate-spin" /> Working it out from the bill…</span>}
               {m.error && (
                 <div className="flex flex-col gap-2 text-destructive">
@@ -96,11 +96,11 @@ export function Chat({ billId }: { billId: string }) {
         ))}
       </div>
 
-      <form className="sticky bottom-0 flex gap-2 bg-background/80 pt-2 backdrop-blur" onSubmit={(e) => { e.preventDefault(); ask(text); }}>
+      <form className="glass sticky bottom-2 flex gap-2 rounded-2xl p-2" onSubmit={(e) => { e.preventDefault(); ask(text); }}>
         <Textarea value={text} onChange={(e) => setText(e.target.value)} placeholder="e.g. Why is my bill higher this month?"
-          className="min-h-10 flex-1 resize-none" rows={1} maxLength={1000} aria-label="Your question"
+          className="min-h-10 flex-1 resize-none border-0 bg-transparent shadow-none focus-visible:ring-0 dark:bg-transparent" rows={1} maxLength={1000} aria-label="Your question"
           onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); ask(text); } }} />
-        <Button type="submit" disabled={busy || text.trim().length < 2} aria-label="Ask"><Send /> Ask</Button>
+        <Button type="submit" className="bg-brand h-10 rounded-xl text-white shadow-md shadow-primary/30" disabled={busy || text.trim().length < 2} aria-label="Ask"><Send /> Ask</Button>
       </form>
     </div>
   );

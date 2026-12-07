@@ -22,11 +22,27 @@ const EXPLAIN: Record<string, string> = {
   other_tax: "Other tax or fee in the tax section (e.g. TV fee, extra/further tax).",
 };
 
+const TYPE_STYLE: Record<string, string> = {
+  energy: "bg-violet-500/15 text-violet-700 dark:text-violet-300",
+  fixed: "bg-indigo-500/15 text-indigo-700 dark:text-indigo-300",
+  fpa: "bg-orange-500/15 text-orange-700 dark:text-orange-300",
+  quarterly_adjustment: "bg-cyan-500/15 text-cyan-700 dark:text-cyan-300",
+  surcharge: "bg-rose-500/15 text-rose-700 dark:text-rose-300",
+  meter_rent: "bg-slate-500/15 text-slate-700 dark:text-slate-300",
+  subsidy: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300",
+  other: "bg-zinc-500/15 text-zinc-700 dark:text-zinc-300",
+  gst: "bg-fuchsia-500/15 text-fuchsia-700 dark:text-fuchsia-300",
+  electricity_duty: "bg-amber-500/20 text-amber-800 dark:text-amber-300",
+  income_tax: "bg-sky-500/15 text-sky-700 dark:text-sky-300",
+  municipal_tax: "bg-teal-500/15 text-teal-700 dark:text-teal-300",
+  other_tax: "bg-pink-500/15 text-pink-700 dark:text-pink-300",
+};
+
 function LinesTable({ title, lines, total, totalLabel, emptyText }: { title: string; lines: LabeledLine[]; total: number | null; totalLabel: string; emptyText: string }) {
   return (
     <Card className="py-0">
       <CardHeader className="px-4 pt-4 pb-0">
-        <CardTitle className="text-sm">{title}</CardTitle>
+        <CardTitle className="flex items-center gap-2 text-sm font-semibold"><span className="bg-brand size-2 rounded-full" aria-hidden />{title}</CardTitle>
       </CardHeader>
       <CardContent className="px-0">
         <Table>
@@ -45,19 +61,19 @@ function LinesTable({ title, lines, total, totalLabel, emptyText }: { title: str
             )}
             {lines.map((l, i) => (
               <TableRow key={i}>
-                <TableCell className="pl-4">
+                <TableCell className="pl-4 whitespace-normal">
                   <div>{l.label}</div>
                   <div className="text-xs text-muted-foreground">{EXPLAIN[l.type]}</div>
                 </TableCell>
-                <TableCell><Badge variant="outline">{l.type}</Badge></TableCell>
+                <TableCell className="w-px"><Badge className={`h-auto border-0 text-[11px] whitespace-nowrap ${TYPE_STYLE[l.type] ?? ""}`} title={l.type}>{l.type.replace(/_/g, " ")}</Badge></TableCell>
                 <TableCell className={`pr-4 text-right tabular-nums ${l.amount < 0 ? "text-emerald-700 dark:text-emerald-400" : ""}`}>{fmtPKR(l.amount)}</TableCell>
               </TableRow>
             ))}
           </TableBody>
           <TableFooter>
             <TableRow>
-              <TableCell colSpan={2} className="pl-4">{totalLabel}</TableCell>
-              <TableCell className="pr-4 text-right tabular-nums">{fmtPKR(total)}</TableCell>
+              <TableCell colSpan={2} className="pl-4 font-semibold">{totalLabel}</TableCell>
+              <TableCell className="pr-4 text-right font-bold tabular-nums">{fmtPKR(total)}</TableCell>
             </TableRow>
           </TableFooter>
         </Table>
@@ -81,12 +97,13 @@ export function Charges({ bill }: { bill: BillDetail }) {
           <div><div className="text-xs text-muted-foreground">Current bill</div><div className="font-semibold tabular-nums">{fmtPKR(l1.current_bill)}</div></div>
           <div><div className="text-xs text-muted-foreground">Arrears / previous dues</div><div className="font-semibold tabular-nums">{fmtPKR(l1.arrears)}</div></div>
           <div><div className="text-xs text-muted-foreground">Payable within due date</div><div className="font-semibold tabular-nums">{fmtPKR(l1.payable_within_due_date)}</div></div>
-          <div><div className="text-xs text-muted-foreground">Taxes share of current bill</div><div className="font-semibold tabular-nums">{taxShare !== null ? `${taxShare.toFixed(1)}%` : "—"}</div></div>
+          <div><div className="text-xs text-muted-foreground">Taxes share of current bill</div><div className="font-semibold tabular-nums">{taxShare !== null ? `${taxShare.toFixed(1)}%` : "—"}</div>
+            {taxShare !== null && <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-muted" aria-hidden><div className="bg-brand h-full rounded-full" style={{ width: `${Math.min(100, Math.max(0, taxShare))}%` }} /></div>}</div>
         </CardContent>
       </Card>
       {d.late_payment?.length > 0 && (
         <Card className="py-0">
-          <CardHeader className="px-4 pt-4 pb-0"><CardTitle className="text-sm">Late payment tiers (as printed)</CardTitle></CardHeader>
+          <CardHeader className="px-4 pt-4 pb-0"><CardTitle className="flex items-center gap-2 text-sm font-semibold"><span className="size-2 rounded-full bg-amber-500" aria-hidden />Late payment tiers (as printed)</CardTitle></CardHeader>
           <CardContent className="px-0">
             <Table>
               <TableHeader><TableRow><TableHead className="pl-4">Tier</TableHead><TableHead>Surcharge</TableHead><TableHead className="pr-4">Payable</TableHead></TableRow></TableHeader>
